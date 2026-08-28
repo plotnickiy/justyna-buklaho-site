@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 180" width="1400" height="180">
+<defs>
+  <filter id="soft" x="-10%" y="-30%" width="120%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <linearGradient id="sage" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#9cab96" stop-opacity=".45"/>
+    <stop offset=".5" stop-color="#b9c3ae" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#8e9f89" stop-opacity=".4"/>
+  </linearGradient>
+  <linearGradient id="lav" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#b5a9c8" stop-opacity=".32"/>
+    <stop offset=".5" stop-color="#c6bad2" stop-opacity=".52"/>
+    <stop offset="1" stop-color="#9f92b6" stop-opacity=".30"/>
+  </linearGradient>
+</defs>
+<path d="M55 105 C280 92, 470 118, 700 94 S1110 84, 1345 100" fill="none" stroke="#6f786b" stroke-width="2" opacity=".5"/><ellipse cx="170" cy="98" rx="22" ry="10" transform="rotate(-25 170 98)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="235" cy="91" rx="22" ry="10" transform="rotate(22 235 91)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="310" cy="105" rx="22" ry="10" transform="rotate(-20 310 105)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="405" cy="102" rx="22" ry="10" transform="rotate(18 405 102)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="510" cy="92" rx="22" ry="10" transform="rotate(-18 510 92)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="610" cy="100" rx="22" ry="10" transform="rotate(20 610 100)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="760" cy="92" rx="22" ry="10" transform="rotate(-20 760 92)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="875" cy="96" rx="22" ry="10" transform="rotate(22 875 96)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="995" cy="88" rx="22" ry="10" transform="rotate(-25 995 88)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="1120" cy="95" rx="22" ry="10" transform="rotate(18 1120 95)" fill="#99a995" opacity="0.45" filter="url(#soft)"/><ellipse cx="1240" cy="90" rx="22" ry="10" transform="rotate(-18 1240 90)" fill="#99a995" opacity="0.45" filter="url(#soft)"/>
+</svg>

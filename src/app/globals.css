@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f8f1e6;
+  --color-cream-soft: #fcfaf1;
+  --color-cream-deep: #f4eed9;
+  --color-gold: #d9a94a;
+  --color-gold-deep: #b98a2e;
+  --color-pine: #2e5b33;
+  --color-pine-deep: #234a28;
+  --color-sage: #7d8f60;
+  --color-fern: #9caf83;
+  --color-bark: #56644d;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-lato), "Lato", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-bark);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(217, 169, 74, 0.35);
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Watercolor mustard sidebar from the mockup */
+.sidebar-watercolor {
+  background-image:
+    radial-gradient(90% 42% at 18% 6%, rgba(214, 172, 74, 0.55), transparent 70%),
+    radial-gradient(120% 50% at 85% 22%, rgba(246, 231, 183, 0.9), transparent 72%),
+    radial-gradient(100% 46% at 30% 55%, rgba(233, 199, 105, 0.7), transparent 75%),
+    radial-gradient(130% 55% at 70% 92%, rgba(216, 178, 84, 0.6), transparent 72%),
+    linear-gradient(175deg, #f0dd9f 0%, #e9c968 38%, #eccd72 62%, #e5c262 100%);
+}
+
+/* Blog article typography */
+.article-body {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.article-body p {
+  margin-bottom: 1.2em;
+}
+
+.article-body h2 {
+  font-family: var(--font-serif);
+  color: var(--color-pine);
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  margin: 1.8em 0 0.6em;
+}
+
+.article-body ul {
+  list-style: none;
+  margin: 0 0 1.2em;
+  padding: 0;
+}
+
+.article-body li {
+  position: relative;
+  padding-left: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+.article-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-gold);
+}
+
+.article-body strong {
+  color: var(--color-pine);
+}
+
+.article-body a {
+  color: var(--color-pine);
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 169, 74, 0.7);
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
