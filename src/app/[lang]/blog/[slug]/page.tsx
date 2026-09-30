@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/i18n/config";
@@ -51,25 +50,23 @@ export default async function BlogPostPage({
     <article className="mx-auto max-w-[680px] px-6 py-14 md:py-18">
       <Link
         href={`/${lang}/blog`}
-        className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.18em] text-pine/80 transition-colors hover:text-pine"
+        className="inline-flex items-center gap-2 rounded px-1.5 py-1 text-[11.5px] font-bold uppercase tracking-[0.18em] text-pine/85 transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
       >
         ← {dict.blog.backToBlog}
       </Link>
 
-      <time
-        dateTime={post.date}
-        className="mt-8 block text-[11px] font-bold uppercase tracking-[0.24em] text-gold-deep"
-      >
-        {formatDate(lang, post.date)}
-      </time>
+      <div className="mt-8 flex items-center gap-2">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
+        <time
+          dateTime={post.date}
+          className="block text-[11.5px] font-semibold uppercase tracking-[0.2em] text-pine/90"
+        >
+          {formatDate(lang, post.date)}
+        </time>
+      </div>
       <h1 className="mt-3 font-serif text-[30px] font-medium leading-[1.25] text-pine md:text-[36px]">
         {post.title}
       </h1>
-      <div aria-hidden="true" className="mt-6 flex items-center gap-3">
-        <span className="h-px w-14 bg-gold/70" />
-        <Image src="/redesign/icons/icon-heart.svg" alt="" width={15} height={14} />
-        <span className="h-px w-14 bg-gold/70" />
-      </div>
 
       <div
         className="article-body mt-8"

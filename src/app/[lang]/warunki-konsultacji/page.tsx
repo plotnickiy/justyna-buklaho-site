@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { isLocale } from "@/i18n/config";
@@ -35,11 +34,6 @@ export default async function WarunkiPage({
         <h1 className="font-serif text-[26px] uppercase tracking-[0.28em] text-pine md:text-[30px]">
           {dict.conditions.title}
         </h1>
-        <div aria-hidden="true" className="mt-4 flex items-center justify-center gap-3">
-          <span className="h-px w-16 bg-gold/70" />
-          <Image src="/redesign/icons/icon-heart.svg" alt="" width={15} height={14} />
-          <span className="h-px w-16 bg-gold/70" />
-        </div>
         <p className="mx-auto mt-5 max-w-[480px] text-[14px] leading-relaxed text-bark/85">
           {dict.conditions.intro}
         </p>

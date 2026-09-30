@@ -19,7 +19,7 @@ const stepIcons = ["icon-calendar", "icon-hands-heart", "icon-mail", "icon-heart
  * date → time → client details → confirmation.
  */
 export function BookingFlow({ dict }: BookingFlowProps) {
-  const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [enabled, setEnabled] = useState<boolean>(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -30,8 +30,6 @@ export function BookingFlow({ dict }: BookingFlowProps) {
       cancelled = true;
     };
   }, []);
-
-  if (enabled === null) return null;
 
   return (
     <div>

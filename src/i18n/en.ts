@@ -12,6 +12,7 @@ export const en: Dictionary = {
   sidebar: {
     tagline: "I choose relationship, calm and trust.",
     menu: "Menu",
+    language: "Select language",
     close: "Close menu",
     open: "Open menu",
   },
@@ -98,6 +99,7 @@ export const en: Dictionary = {
     phoneCaption: "Call or write",
     emailCaption: "Send a message",
     addressCaption: "Stationary office",
+    openMap: "Open in Google Maps",
   },
   booking: {
     title: "Book a consultation",

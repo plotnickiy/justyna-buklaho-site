@@ -10,6 +10,7 @@ export const pl = {
   sidebar: {
     tagline: "Wybieram relację, spokój i zaufanie.",
     menu: "Menu",
+    language: "Wybór języka",
     close: "Zamknij menu",
     open: "Otwórz menu",
   },
@@ -96,6 +97,7 @@ export const pl = {
     phoneCaption: "Zadzwoń lub napisz",
     emailCaption: "Napisz wiadomość",
     addressCaption: "Gabinet stacjonarny",
+    openMap: "Zobacz na mapie",
   },
   booking: {
     title: "Rezerwacja konsultacji",

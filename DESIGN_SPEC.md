@@ -101,9 +101,9 @@ mockup.png; **CONSTRAINT** — не можна змінювати без окр�
 - **Desktop/tablet (`md:block`):** одне цілісне зображення на всю ширину
   (`w-full h-auto`, `priority`, sizes `1160px` на 1280px+); текст позиціонується
   абсолютно в лівому негативному просторі (`max-w-[42%]`, px-8/lg-14/xl-20):
-  H1 + gold line–heart–line + CTA (`/${lang}/rezerwacja`) + GhostLink
-  (warunki-konsultacji).
-- **Mobile (`md:hidden`):** спочатку текст (H1 30px, роздільник, кнопки),
+  H1 + CTA (`/${lang}/rezerwacja`) із GhostLink (warunki-konsultacji) одразу
+  під кнопкою.
+- **Mobile (`md:hidden`):** спочатку текст (H1 32px, кнопка + GhostLink під нею),
   потім зображення в контейнері `aspect-[4/3]` з
   `object-cover object-[74%_22%]` — crop сфокусований праворуч, щоб зберегти
   обличчя.
@@ -169,12 +169,12 @@ mockup.png; **CONSTRAINT** — не можна змінювати без окр�
 - Типографіка: serif = заголовки/бренд (Cormorant Garamond), sans = текст
   (Lato); uppercase + широкий tracking для дрібних підписів.
 - Декоративні роздільники та іконки — тільки з `redesign/icons` та
-  `images/decor`, у стилі "лінія–серце–лінія".
+  `images/decor`.
 
-- H1 (Hero): serif, 32px → lg 40px → xl 44px, medium, `leading-[1.26]`, pine.
+- H1 (Hero): serif, 32px (mobile) → 36px → lg 40px → xl 48px, medium,
+  `leading-[1.26]`, pine.
 - H2 секцій (SectionHeading): serif, 22px → md 26px, uppercase,
-  `tracking-[0.28em]`, pine; під ним золотий роздільник "лінія–серце–лінія"
-  (`h-px w-16 bg-gold/70` + `icon-heart.svg`).
+  `tracking-[0.28em]`, pine.
 - Lead-абзаци: serif ~21px `leading-[1.5]` pine; body-текст ~14.5px
   `leading-[1.9]`.
 - Дрібні підписи: uppercase з широким letter-spacing (0.18–0.32em).

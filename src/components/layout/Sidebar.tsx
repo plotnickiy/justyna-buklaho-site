@@ -61,15 +61,19 @@ export function Sidebar({ lang, dict }: SidebarProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, pathname]);
 
-  const otherLang: Locale = lang === "pl" ? "en" : "pl";
-  const otherLangHref = pathname.replace(/^\/(pl|en)/, `/${otherLang}`) || `/${otherLang}`;
+  const getLangHref = (target: Locale) => {
+    if (pathname.startsWith(`/${lang}`)) {
+      return pathname.replace(`/${lang}`, `/${target}`);
+    }
+    return `/${target}`;
+  };
 
   return (
     <aside className="sidebar-watercolor fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col overflow-y-auto lg:flex xl:w-[300px]">
-      <div className="flex flex-col items-center px-8 pt-10">
+      <div className="flex flex-col items-center px-8 pt-8 xl:pt-10">
         <Link
           href={`/${lang}`}
-          className="flex flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+          className="group flex flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
         >
           <Image
             src="/redesign/icons/logo.svg"
@@ -77,38 +81,52 @@ export function Sidebar({ lang, dict }: SidebarProps) {
             width={88}
             height={83}
             priority
-            className="h-auto w-[88px]"
+            className="h-auto w-[84px] transition-transform duration-300 group-hover:scale-105 xl:w-[88px]"
           />
-          <span className="mt-5 font-serif text-[24px] font-medium uppercase leading-[1.35] tracking-[0.3em] text-pine">
+          <span className="mt-4 font-serif text-[24px] font-medium uppercase leading-[1.35] tracking-[0.28em] text-pine xl:mt-5">
             Justyna
             <br />
             Bukłaho
           </span>
-          <span className="mt-2 text-[10px] uppercase tracking-[0.32em] text-pine/80">
+          <span className="mt-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-pine/90">
             {dict.brand.role}
           </span>
         </Link>
 
-        <nav aria-label={dict.sidebar.menu} className="mt-4 flex items-center gap-2">
+        <nav aria-label={dict.sidebar.language} className="mt-4 flex items-center gap-2">
           <span
             aria-current={lang === "pl" ? "true" : undefined}
-            className={`text-[12px] font-bold uppercase tracking-[0.22em] ${lang === "pl" ? "text-pine" : "text-pine/50 hover:text-pine/80"}`}
+            className={`text-[12px] font-bold uppercase tracking-[0.22em] ${
+              lang === "pl" ? "text-pine font-extrabold" : "text-pine/60 hover:text-pine"
+            }`}
           >
-            <Link href="/pl">PL</Link>
+            <Link
+              href={getLangHref("pl")}
+              className="rounded px-1 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+            >
+              PL
+            </Link>
           </span>
-          <span aria-hidden="true" className="text-pine/40">
+          <span aria-hidden="true" className="select-none text-pine/40">
             /
           </span>
           <span
             aria-current={lang === "en" ? "true" : undefined}
-            className={`text-[12px] font-bold uppercase tracking-[0.22em] ${lang === "en" ? "text-pine" : "text-pine/50 hover:text-pine/80"}`}
+            className={`text-[12px] font-bold uppercase tracking-[0.22em] ${
+              lang === "en" ? "text-pine font-extrabold" : "text-pine/60 hover:text-pine"
+            }`}
           >
-            <Link href={otherLangHref}>EN</Link>
+            <Link
+              href={getLangHref("en")}
+              className="rounded px-1 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+            >
+              EN
+            </Link>
           </span>
         </nav>
       </div>
 
-      <nav aria-label={dict.sidebar.menu} className="mt-9 px-9">
+      <nav aria-label={dict.sidebar.menu} className="mt-7 px-8 xl:mt-9 xl:px-9">
         <ul className="relative">
           <span
             aria-hidden="true"
@@ -121,16 +139,16 @@ export function Sidebar({ lang, dict }: SidebarProps) {
                 <Link
                   href={item.href}
                   aria-current={isActive ? "true" : undefined}
-                  className="group relative flex items-center gap-4 py-[13px]"
+                  className="group relative flex items-center gap-4 py-2.5 xl:py-[13px] rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
                 >
                   <span
                     className={`relative z-10 grid h-[17px] w-[17px] shrink-0 place-items-center rounded-full border bg-[#ecd58e] transition-colors ${
-                      isActive ? "border-pine" : "border-pine/40 group-hover:border-pine/70"
+                      isActive ? "border-pine shadow-sm" : "border-pine/40 group-hover:border-pine/70"
                     }`}
                   >
                     <span
-                      className={`h-[7px] w-[7px] rounded-full transition-colors ${
-                        isActive ? "bg-pine" : "bg-transparent group-hover:bg-pine/40"
+                      className={`h-[7px] w-[7px] rounded-full transition-all ${
+                        isActive ? "bg-pine scale-100" : "bg-transparent scale-0 group-hover:bg-pine/40 group-hover:scale-100"
                       }`}
                     />
                   </span>
@@ -148,23 +166,26 @@ export function Sidebar({ lang, dict }: SidebarProps) {
         </ul>
       </nav>
 
-      {/* Prominent standalone CTA, visually separated from the anchor navigation */}
-      <div className="mt-6 px-9">
+      {/* Prominent standalone CTA */}
+      <div className="mt-5 px-8 xl:mt-6 xl:px-9">
         <Link
           href={`/${lang}/warunki-konsultacji`}
-          className="flex items-center justify-center gap-2 rounded-full border border-pine/45 px-4 py-3 text-center text-[10.5px] font-bold uppercase tracking-[0.2em] text-pine transition-colors hover:bg-pine hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          className="flex items-center justify-center gap-2 rounded-full border border-pine/50 px-4 py-2.5 xl:py-3 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-pine transition-all hover:bg-pine hover:text-cream hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
         >
           {dict.hero.conditions}
         </Link>
       </div>
 
-      <div className="mt-auto flex flex-col items-center px-8 pb-4 pt-8 text-center">
+      <div className="mt-auto flex flex-col items-center px-8 pb-3 pt-5 xl:pt-7 text-center">
         <Image src="/redesign/icons/icon-heart.svg" alt="" width={18} height={17} />
         <p className="mt-2 max-w-[190px] text-[12px] leading-relaxed tracking-[0.06em] text-pine/90">
           {dict.sidebar.tagline}
         </p>
-        <p className="mt-4 text-[11px] tracking-[0.08em] text-pine/80">
-          <a href={site.phoneHref} className="hover:text-pine">
+        <p className="mt-3 text-[11.5px] font-semibold tracking-[0.08em] text-pine">
+          <a
+            href={site.phoneHref}
+            className="rounded px-1.5 py-0.5 transition-colors hover:text-pine-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          >
             {site.phoneDisplay}
           </a>
         </p>
@@ -173,7 +194,7 @@ export function Sidebar({ lang, dict }: SidebarProps) {
           alt=""
           width={220}
           height={640}
-          className="mt-1 h-auto w-[62%] max-w-[220px]"
+          className="mt-1 h-auto max-h-[110px] w-auto max-w-[160px] object-contain opacity-90 xl:max-h-[140px]"
         />
       </div>
     </aside>

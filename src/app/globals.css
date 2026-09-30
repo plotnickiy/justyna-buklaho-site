@@ -42,6 +42,25 @@ section[id] {
     radial-gradient(100% 46% at 30% 55%, rgba(233, 199, 105, 0.7), transparent 75%),
     radial-gradient(130% 55% at 70% 92%, rgba(216, 178, 84, 0.6), transparent 72%),
     linear-gradient(175deg, #f0dd9f 0%, #e9c968 38%, #eccd72 62%, #e5c262 100%);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 91, 51, 0.25) transparent;
+}
+
+.sidebar-watercolor::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-watercolor::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-watercolor::-webkit-scrollbar-thumb {
+  background: rgba(46, 91, 51, 0.2);
+  border-radius: 9999px;
+}
+
+.sidebar-watercolor::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 91, 51, 0.35);
 }
 
 /* Blog article typography */

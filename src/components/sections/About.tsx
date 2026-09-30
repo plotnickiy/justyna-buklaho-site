@@ -9,10 +9,6 @@ export function About({ dict }: { dict: Dictionary }) {
           <h2 className="font-serif text-[26px] uppercase tracking-[0.28em] text-pine">
             {dict.about.title}
           </h2>
-          <div aria-hidden="true" className="mt-4 flex items-center gap-3">
-            <span className="h-px w-14 bg-gold/70" />
-            <Image src="/redesign/icons/icon-heart.svg" alt="" width={15} height={14} />
-          </div>
           <p className="mt-7 font-serif text-[21px] leading-[1.5] text-pine">{dict.about.lead}</p>
           <p className="mt-5 text-[14.5px] leading-[1.9]">{dict.about.body}</p>
         </div>

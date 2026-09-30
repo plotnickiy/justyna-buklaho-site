@@ -39,7 +39,7 @@ export function Offer({ lang, dict }: OfferProps) {
           </div>
           <div>
             <p className="max-w-[420px] text-[14.5px] leading-[1.9]">{dict.offer.text}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <div className="mt-7 flex flex-col items-start gap-4">
               <CTAButton href={`/${lang}/rezerwacja`} label={dict.offer.cta} />
               <GhostLink href={`/${lang}/warunki-konsultacji`} label={dict.offer.conditions} />
             </div>
