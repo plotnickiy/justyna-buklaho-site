@@ -81,7 +81,7 @@
 11. **Підготовка до деплою на GitHub + Vercel (07.12.2026)**:
     * **Автоматичний `metadataBase` ([`src/app/[lang]/layout.tsx`](./src/app/[lang]/layout.tsx))**: додано підтримку `VERCEL_PROJECT_PRODUCTION_URL` та `VERCEL_URL` як fallback для `NEXT_PUBLIC_SITE_URL`, щоб OpenGraph-зображення й canonical URL працювали на Vercel без додаткової ручної конфігурації.
     * **Очищення репозиторію ([`.gitignore`](./.gitignore))**: виключено `.vercel/`, `.env*.local` та важкі локальні макети/чернетки (`public/redesign/mockups/`, `public/redesign/antigravity-kit/`, `приклад.jpeg` тощо) без видалення з диска чи флешки.
-    * **Git та фінальна збірка**: `npm run build` перевірено (`19/19` SSG-сторінок), зміни закомічено в `redesign-agent-proposal` і злито fast-forward у `master` — репозиторій готовий до `git push` у GitHub та імпорту в Vercel.
+    * **Git, GitHub та фінальна збірка**: `npm run build` перевірено (`19/19` SSG-сторінок), зміни закомічено в `redesign-agent-proposal`, злито fast-forward у `master`, прив'язано `origin` (`https://github.com/plotnickiy/justyna-buklaho-site.git`) та виконано `git push -u origin master` — репозиторій готовий до імпорту в Vercel.
 
 ---
 
@@ -147,9 +147,9 @@
 - [x] **Етап 1**: Нарізка 5 акварельних аркушів у 20 прозорих WebP (`public/images/botanical-kit/`) та інтеграція в усі компоненти сайту.
 - [x] **Етап 2**: Інтерактивний календар вільних дат (`/[lang]/rezerwacja`), календар групових подій (`/[lang]/wydarzenia` + `#wydarzenia`), фільтрація категорій і час читання у блозі + успішна перевірка `npm run build` (`19/19` SSG).
 - [x] **Доробка композиції, пропорційності та мобільної версії**: єдині пропорційні оверлеї Hero/About, перенесення головної CTA в сайдбар, перекриття декору `Offer → About`, акварельні фони секцій, 1-рядковий мобільний `Contact` і компактні мобільні сітки.
-- [x] **Локальна підготовка Git для GitHub + Vercel**: налаштовано `metadataBase` під змінні Vercel, очищено `.gitignore`, виконано чистий коміт у `redesign-agent-proposal` та fast-forward злиття в `master`.
+- [x] **Локальна підготовка Git та публікація на GitHub**: налаштовано `metadataBase` під змінні Vercel, очищено `.gitignore`, виконано коміт у `redesign-agent-proposal`, fast-forward злиття в `master`, прив'язано `origin` (`https://github.com/plotnickiy/justyna-buklaho-site.git`) і запушено `master`.
 
 ### Відкриті завдання (Next Steps):
-- [ ] **GitHub push + перший деплой на Vercel**: прив'язати remote `origin` (після створення порожнього репозиторію на GitHub), виконати `git push -u origin master` та імпортувати проєкт у Vercel.
+- [ ] **Перший деплой на Vercel**: імпортувати репозиторій `plotnickiy/justyna-buklaho-site` на https://vercel.com/new і перевірити preview URL.
 - [ ] **Етап 3 — Зручна панель керування для власниці (CMS) + реальні заявки**: підключення Sanity Studio (`/studio`) або Keystatic + Cal.com та відправка заявок через Resend замість `mailto:`.
 - [ ] **Етап 4 — Фінальний контент, RODO/SEO та власний домен**: заповнення фінальними матеріалами Юстини (PL/EN), політика конфіденційності / RODO, `sitemap.xml`, `robots.txt` та підключення власного домену на Vercel.
