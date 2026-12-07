@@ -14,7 +14,7 @@
   * **React**: `19.1.10`
   * **Стилізація**: Tailwind CSS `4.1.11` (змінні у `@theme` в `src/app/globals.css`)
   * **Мови контенту**: Двомовний — **PL** (польська, основна) та **EN** (англійська)
-  * **Шрифти**: Google Fonts — Cormorant Garamond (serif, заголовки) + Lato (sans, текст)
+  * **Шрифти**: Self-hosted `@fontsource/cormorant-garamond` (400/500/600) + `@fontsource/lato` (300/400/700) з підтримкою `latin-ext` (без залежності від Google Fonts)
 * **Система скілів агента (`.agent/skills/`)**:
   * [`.agent/skills/nextjs-tailwind.md`](./.agent/skills/nextjs-tailwind.md) — правила Next.js App Router, сувора шкала Tailwind CSS та правила для зображень.
   * [`.agent/skills/accessibility-a11y.md`](./.agent/skills/accessibility-a11y.md) — стандарт WCAG 2.1 AA, `focus-visible`, семантика та `aria-label`.
@@ -83,6 +83,7 @@
     * **Очищення репозиторію ([`.gitignore`](./.gitignore))**: виключено `.vercel/`, `.env*.local` та важкі локальні макети/чернетки (`public/redesign/mockups/`, `public/redesign/antigravity-kit/`, `приклад.jpeg` тощо) без видалення з диска чи флешки.
     * **Git, GitHub та фінальна збірка**: `npm run build` перевірено (`19/19` SSG-сторінок), зміни закомічено в `redesign-agent-proposal`, злито fast-forward у `master`, прив'язано `origin` (`https://github.com/plotnickiy/justyna-buklaho-site.git`) та виконано `git push -u origin master` — репозиторій готовий до імпорту в Vercel.
     * **Security-оновлення для Vercel**: оновлено `next` (`15.5.4 -> 15.5.29`) та `react` / `react-dom` (`19.1.0 -> 19.1.10`) у [`package.json`](./package.json) і `package-lock.json` для проходження dependency security check на Vercel (`Vulnerable version of Next.js detected`); повторний `npm run build` пройшов чисто (`19/19` SSG-сторінок).
+    * **Self-hosted шрифти для стабільної збірки на Vercel**: переведено `Cormorant Garamond` та `Lato` з `next/font/google` на пакети `@fontsource/cormorant-garamond` і `@fontsource/lato` у [`src/app/[lang]/layout.tsx`](./src/app/[lang]/layout.tsx) та [`src/app/globals.css`](./src/app/globals.css) (усунено падіння `next/font/google` `loader.js:122` на білд-сервері Vercel `iad1`).
 
 ---
 

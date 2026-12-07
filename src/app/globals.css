@@ -12,8 +12,8 @@
   --color-fern: #9caf83;
   --color-bark: #56644d;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-lato), "Lato", "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Lato", "Segoe UI", sans-serif;
 }
 
 html {

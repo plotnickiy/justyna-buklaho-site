@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Lato } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { MobileHeader } from "@/components/layout/MobileHeader";
 import { Footer } from "@/components/layout/Footer";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/lato/300.css";
+import "@fontsource/lato/400.css";
+import "@fontsource/lato/700.css";
 import "../globals.css";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const lato = Lato({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "700"],
-  variable: "--font-lato",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -73,7 +64,7 @@ export default async function LangLayout({
   const dict = getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${cormorant.variable} ${lato.variable}`}>
+    <html lang={lang}>
       <body className="antialiased">
         <Sidebar lang={lang} dict={dict} />
         <MobileHeader lang={lang} dict={dict} />

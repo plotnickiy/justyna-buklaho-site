@@ -9,6 +9,8 @@
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/lato": "^5.3.1",
     "gray-matter": "^4.0.3",
     "marked": "^15.0.7",
     "next": "^15.5.29",
