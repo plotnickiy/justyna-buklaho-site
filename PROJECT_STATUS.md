@@ -10,8 +10,8 @@
 
 * **Тип сайту**: Професійний лендинг-портфоліо психотрауматологині Justyna Bukłaho (м. Августів, Польща).
 * **Стек**:
-  * **Next.js**: `15.5.4` (App Router, архітектура `src/app/[lang]/...`)
-  * **React**: `19.1.0`
+  * **Next.js**: `15.5.29` (App Router, архітектура `src/app/[lang]/...`)
+  * **React**: `19.1.10`
   * **Стилізація**: Tailwind CSS `4.1.11` (змінні у `@theme` в `src/app/globals.css`)
   * **Мови контенту**: Двомовний — **PL** (польська, основна) та **EN** (англійська)
   * **Шрифти**: Google Fonts — Cormorant Garamond (serif, заголовки) + Lato (sans, текст)
@@ -82,6 +82,7 @@
     * **Автоматичний `metadataBase` ([`src/app/[lang]/layout.tsx`](./src/app/[lang]/layout.tsx))**: додано підтримку `VERCEL_PROJECT_PRODUCTION_URL` та `VERCEL_URL` як fallback для `NEXT_PUBLIC_SITE_URL`, щоб OpenGraph-зображення й canonical URL працювали на Vercel без додаткової ручної конфігурації.
     * **Очищення репозиторію ([`.gitignore`](./.gitignore))**: виключено `.vercel/`, `.env*.local` та важкі локальні макети/чернетки (`public/redesign/mockups/`, `public/redesign/antigravity-kit/`, `приклад.jpeg` тощо) без видалення з диска чи флешки.
     * **Git, GitHub та фінальна збірка**: `npm run build` перевірено (`19/19` SSG-сторінок), зміни закомічено в `redesign-agent-proposal`, злито fast-forward у `master`, прив'язано `origin` (`https://github.com/plotnickiy/justyna-buklaho-site.git`) та виконано `git push -u origin master` — репозиторій готовий до імпорту в Vercel.
+    * **Security-оновлення для Vercel**: оновлено `next` (`15.5.4 -> 15.5.29`) та `react` / `react-dom` (`19.1.0 -> 19.1.10`) у [`package.json`](./package.json) і `package-lock.json` для проходження dependency security check на Vercel (`Vulnerable version of Next.js detected`); повторний `npm run build` пройшов чисто (`19/19` SSG-сторінок).
 
 ---
 
