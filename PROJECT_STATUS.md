@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — Поточний стан проєкту Justyna Bukłaho
 
-> **Останнє оновлення**: 07.12.2026 (підготовка репозиторію до GitHub + Vercel: `metadataBase`, `.gitignore`, чистий коміт у `redesign-agent-proposal` і злиття в `master`)  
+> **Останнє оновлення**: 07.12.2026 (ПК: фікси великих моніторів + фінальний вигляд CTA сайдбара: pill-кнопка запису та підкреслене посилання на умови, `npm run build` OK)  
 > **Робоча гілка Git**: `master` (злито з `redesign-agent-proposal`)  
 > **Базова гілка**: `master`
 
@@ -24,7 +24,7 @@
 
 ## 2. Поточний стан Git та історія змін
 
-* **Активна гілка**: `redesign-agent-proposal`
+* **Активна гілка**: `master` (коміт `49ccf68`, `origin: https://github.com/plotnickiy/justyna-buklaho-site.git`)
 * **Останні етапи**:
   * Впровадження модульної системи скілів `.agent/skills/` (`nextjs-tailwind.md`, `accessibility-a11y.md`, `workflow-sync.md`) та стандартизація класів Tailwind (05.11.2026, ноутбук).
   * Адаптація візуальної композиції, сайдбара, Hero та структури секцій під цільовий референс `приклад.jpeg` (05.11.2026, ноутбук).
@@ -84,6 +84,9 @@
     * **Git, GitHub та фінальна збірка**: `npm run build` перевірено (`19/19` SSG-сторінок), зміни закомічено в `redesign-agent-proposal`, злито fast-forward у `master`, прив'язано `origin` (`https://github.com/plotnickiy/justyna-buklaho-site.git`) та виконано `git push -u origin master` — репозиторій готовий до імпорту в Vercel.
     * **Security-оновлення для Vercel**: оновлено `next` (`15.5.4 -> 15.5.29`) та `react` / `react-dom` (`19.1.0 -> 19.1.10`) у [`package.json`](./package.json) і `package-lock.json` для проходження dependency security check на Vercel (`Vulnerable version of Next.js detected`); повторний `npm run build` пройшов чисто (`19/19` SSG-сторінок).
     * **Self-hosted шрифти для стабільної збірки на Vercel**: переведено `Cormorant Garamond` та `Lato` з `next/font/google` на пакети `@fontsource/cormorant-garamond` і `@fontsource/lato` у [`src/app/[lang]/layout.tsx`](./src/app/[lang]/layout.tsx) та [`src/app/globals.css`](./src/app/globals.css) (усунено падіння `next/font/google` `loader.js:122` на білд-сервері Vercel `iad1`).
+    * **Синхронізація та очищення на основному ПК (07.12.2026)**: стягнуто актуальний стан (`master`, `49ccf68`) з флешки через `sync_from_flash.bat -NoPause`, встановлено залежності (`next ^15.5.29`, `react/react-dom ^19.1.10`, `@fontsource/*`), видалено старі локальні тестові папки від 28.11 (`maket`, `warianty`, `design`, `preview`, `decor/v3`, `preview-mockups`) для повної синхронності з репозиторієм.
+    * **Фікси для великих моніторів (`Hero.tsx`, `About.tsx`, `Offer.tsx`, `BlogTeaser.tsx`, `Contact.tsx`)**: прибрано обмеження `max-w-6xl` та праве затухання на фото `Hero` і `O mnie`, щоб портрети тягнулися на 100% ширини без обрізання справа (`1920px+`); гілку в `Contact` піднято на нижній правий край `Ostatnie publikacje` (прибрано `overflow-hidden`, додано `z-20`/`z-30` і `z-10` на `BlogTeaser`); видалено зайвий декор у лівому нижньому куті `Contact`; підлаштовано відступи/ширини гілок на `1366px` і мобільній версії (`390px`) та перенос e-mail через `@<wbr />`.
+    * **Фінальний вигляд CTA в десктопному сайдбарі (`Sidebar.tsx`, `globals.css`)**: головна кнопка запису «Umów konsultację» / «Book a consultation» у вигляді темно-зеленої pill-кнопки (`bg-pine text-cream`, `rounded-full`, іконка календаря) і під нею по центру тонке підкреслене посилання «Warunki konsultacji» / «Consultation terms» (`underline underline-offset-4`), прибрано тимчасові `.sidebar-lens-btn` стилі з `globals.css`; перевірено `npm run build` (`19/19` SSG) та Browser QA для PL і EN на `1366×768`.
 
 ---
 
@@ -150,8 +153,10 @@
 - [x] **Етап 2**: Інтерактивний календар вільних дат (`/[lang]/rezerwacja`), календар групових подій (`/[lang]/wydarzenia` + `#wydarzenia`), фільтрація категорій і час читання у блозі + успішна перевірка `npm run build` (`19/19` SSG).
 - [x] **Доробка композиції, пропорційності та мобільної версії**: єдині пропорційні оверлеї Hero/About, перенесення головної CTA в сайдбар, перекриття декору `Offer → About`, акварельні фони секцій, 1-рядковий мобільний `Contact` і компактні мобільні сітки.
 - [x] **Локальна підготовка Git та публікація на GitHub**: налаштовано `metadataBase` під змінні Vercel, очищено `.gitignore`, виконано коміт у `redesign-agent-proposal`, fast-forward злиття в `master`, прив'язано `origin` (`https://github.com/plotnickiy/justyna-buklaho-site.git`) і запушено `master`.
+- [x] **Адаптація під великі монітори та фінальні CTA сайдбара**: повноширинні фото Hero та `O mnie`, коректне накладання гілок декору, темно-зелена pill-кнопка запису й підкреслене посилання умов у `Sidebar.tsx`, перевірка `npm run build` та Browser QA (`1366×768`, `1920×1080`, `390×844`).
 
 ### Відкриті завдання (Next Steps):
-- [ ] **Перший деплой на Vercel**: імпортувати репозиторій `plotnickiy/justyna-buklaho-site` на https://vercel.com/new і перевірити preview URL.
+- [x] **Перший деплой на Vercel (`READY`)**: задеплоєно на `https://justyna-buklaho-site.vercel.app/pl` та `/en`.
+- [ ] **Перевірка живого сайту та подальші правки**: переглянути задеплоєний сайт на Vercel і узгодити фінальні правки або перехід до Етапу 3.
 - [ ] **Етап 3 — Зручна панель керування для власниці (CMS) + реальні заявки**: підключення Sanity Studio (`/studio`) або Keystatic + Cal.com та відправка заявок через Resend замість `mailto:`.
 - [ ] **Етап 4 — Фінальний контент, RODO/SEO та власний домен**: заповнення фінальними матеріалами Юстини (PL/EN), політика конфіденційності / RODO, `sitemap.xml`, `robots.txt` та підключення власного домену на Vercel.

@@ -26,13 +26,15 @@ const SECTION_IDS = [
 /**
  * Fixed desktop sidebar (h-screen overflow-hidden, no internal scroll):
  * watercolor mustard column with the umbel logotype, brand name, language switch,
- * 7-item stem-line navigation tree, "Warunki konsultacji" CTA, and bottom tagline.
+ * 7-item stem-line navigation tree, pill booking CTA with underlined consultation terms link, and bottom tagline.
  */
 export function Sidebar({ lang, dict }: SidebarProps) {
   const pathname = usePathname() ?? "";
   const isHomePage = pathname === `/${lang}` || pathname === `/${lang}/`;
   const onBlogPage = pathname.startsWith(`/${lang}/blog`);
   const onEventsPage = pathname.startsWith(`/${lang}/wydarzenia`);
+  const onBookingPage = pathname.startsWith(`/${lang}/rezerwacja`);
+  const onTermsPage = pathname.startsWith(`/${lang}/warunki-konsultacji`);
 
   const [active, setActive] = useState<string | null>(() => {
     if (onBlogPage) return "publikacje";
@@ -280,23 +282,34 @@ export function Sidebar({ lang, dict }: SidebarProps) {
           </ul>
         </nav>
 
-        <div className="mt-2.5 flex flex-col gap-2 xl:mt-3.5">
+        <div className="mt-4 flex flex-col items-center gap-2.5 xl:mt-5">
           <Link
             href={`/${lang}/rezerwacja`}
-            className="flex items-center justify-center gap-2 rounded-full bg-pine px-4 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-cream shadow-xs transition-all hover:bg-pine-deep active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+            aria-current={onBookingPage ? "page" : undefined}
+            className={`flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-center text-sm font-normal tracking-[0.02em] text-cream shadow-xs transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine ${
+              onBookingPage
+                ? "bg-pine-deep ring-2 ring-pine/30"
+                : "bg-pine hover:bg-pine-deep hover:shadow-sm"
+            }`}
           >
             <Image
               src="/redesign/icons/icon-calendar.svg"
               alt=""
-              width={14}
-              height={14}
-              className="h-3.5 w-3.5 shrink-0"
+              width={16}
+              height={16}
+              className="h-4 w-4 shrink-0"
             />
             <span>{dict.hero.cta}</span>
           </Link>
+
           <Link
             href={`/${lang}/warunki-konsultacji`}
-            className="flex items-center justify-center rounded-full border border-pine/50 bg-[#ecd58e]/45 px-4 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-pine backdrop-blur-[1px] transition-all hover:bg-pine hover:text-cream hover:shadow-xs active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+            aria-current={onTermsPage ? "page" : undefined}
+            className={`rounded px-1.5 py-0.5 text-center text-sm tracking-[0.02em] text-pine-deep underline underline-offset-4 transition-colors hover:text-pine hover:decoration-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine ${
+              onTermsPage
+                ? "font-semibold decoration-pine-deep"
+                : "font-normal decoration-pine-deep/75"
+            }`}
           >
             {dict.hero.conditions}
           </Link>

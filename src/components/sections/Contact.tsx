@@ -12,21 +12,14 @@ export function Contact({ dict }: { dict: Dictionary }) {
   return (
     <section
       id="kontakt"
-      className="section-watercolor-gold relative overflow-hidden border-t border-gold/30"
+      className="section-watercolor-gold relative z-20 border-t border-gold/30"
     >
       <Image
         src="/images/botanical-kit/branch-offer-sprig.webp"
         alt=""
         width={266}
         height={579}
-        className="pointer-events-none absolute -top-4 right-2 hidden h-auto w-40 opacity-80 mix-blend-multiply lg:block"
-      />
-      <Image
-        src="/images/botanical-kit/divider-umbel.webp"
-        alt=""
-        width={1125}
-        height={209}
-        className="pointer-events-none absolute bottom-2 left-6 hidden h-auto w-80 opacity-65 mix-blend-multiply lg:block"
+        className="pointer-events-none absolute -top-20 right-0 z-30 hidden h-auto w-28 opacity-85 mix-blend-multiply md:block md:-top-24 md:w-32 lg:-top-28 lg:w-36 xl:-top-32 xl:w-36 2xl:-top-40 2xl:right-2 2xl:w-44"
       />
       <div className="relative mx-auto max-w-5xl px-3 pb-10 pt-10 sm:px-6 md:pb-16 md:pt-16 lg:px-12">
         <SectionHeading title={dict.contact.title} />
@@ -64,8 +57,9 @@ export function Contact({ dict }: { dict: Dictionary }) {
                 height={44}
                 className="mx-auto h-8 w-8 object-contain sm:h-11 sm:w-11"
               />
-              <span className="mt-2 block break-all font-serif text-xs font-semibold tracking-[0.01em] sm:mt-3.5 sm:text-base sm:font-medium sm:tracking-[0.02em]">
-                {site.email}
+              <span className="mt-2 block break-words font-serif text-xs font-semibold tracking-[0.01em] sm:mt-3.5 sm:text-base sm:font-medium sm:tracking-[0.02em]">
+                {site.email.split("@")[0]}@<wbr />
+                {site.email.split("@")[1]}
               </span>
             </a>
             <p className="mt-1 hidden text-xs leading-tight tracking-[0.04em] text-bark/85 sm:block">

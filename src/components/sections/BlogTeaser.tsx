@@ -16,7 +16,7 @@ export async function BlogTeaser({ lang, dict }: BlogTeaserProps) {
   if (posts.length === 0) return null;
 
   return (
-    <section id="publikacje" className="relative bg-cream-deep/65 py-9 md:py-16">
+    <section id="publikacje" className="relative z-10 bg-cream-deep/65 py-9 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-12">
         <SectionHeading title={dict.blogTeaser.title} showOrnament={false} />
         <div className="mt-6 grid gap-3.5 md:mt-10 md:grid-cols-3 md:gap-6">
