@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ev-krag-rodzicow",
+    "date": "2026-12-14",
+    "time": "17:30–19:30",
+    "format": "stationary",
+    "location": "Gabinet stacjonarny, Augustów",
+    "title": "Krąg wsparcia dla rodziców — bliskość bez presji",
+    "description": "Kameralne spotkanie przy herbacie o codziennym zmęczeniu, regulacji emocji i budowaniu bezpiecznej więzi bez poczucia winy.",
+    "spotsTotal": 8,
+    "spotsLeft": 4
+  },
+  {
+    "id": "ev-warsztat-emocje",
+    "date": "2026-12-19",
+    "time": "10:00–12:00",
+    "format": "online",
+    "location": "Online (Zoom)",
+    "title": "Warsztat online: Jak zachować spokój w trudnych emocjach dziecka",
+    "description": "Praktyczne narzędzia oparte na empatii i wiedzy o układzie nerwowym: jak towarzyszyć dziecku w złości, zachowując własną równowagę.",
+    "spotsTotal": 15,
+    "spotsLeft": 7
+  },
+  {
+    "id": "ev-grupa-okoloporodowa",
+    "date": "2027-01-11",
+    "time": "11:00–12:30",
+    "format": "stationary",
+    "location": "Gabinet stacjonarny, Augustów",
+    "title": "Grupa wsparcia: Ciąża, poród i pierwszy rok z maluszkiem",
+    "description": "Bezpieczna przestrzeń rozmowy dla kobiet w ciąży i młodych mam o zmianach, lęku, regeneracji i łagodnym wchodzeniu w macierzyństwo.",
+    "spotsTotal": 6,
+    "spotsLeft": 3
+  },
+  {
+    "id": "ev-spotkanie-empatia",
+    "date": "2027-01-24",
+    "time": "18:00–19:30",
+    "format": "online",
+    "location": "Online (Zoom)",
+    "title": "Spotkanie empatyczne: Odbudowa spokoju i granic w codzienności",
+    "description": "Wieczorna sesja grupowa poświęcona uważnemu słuchaniu siebie, stawianiu łagodnych granic i odzyskiwaniu wewnętrznego oparcia.",
+    "spotsTotal": 12,
+    "spotsLeft": 5
+  }
+]

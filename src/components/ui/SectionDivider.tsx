@@ -1,23 +1,22 @@
 import Image from "next/image";
 
+interface SectionDividerProps {
+  variant?: "heart" | "umbel";
+}
+
 /**
- * Decorative divider between major sections — the botanical line-heart-line
- * WebP from decor/, blended into the base background. The image carries a
- * lot of empty watercolor padding, so it is shown through a fixed-height
- * window to stay compact.
+ * Delicate horizontal section divider using the unified watercolor botanical kit.
  */
-export function SectionDivider() {
+export function SectionDivider({ variant = "heart" }: SectionDividerProps) {
+  const isUmbel = variant === "umbel";
   return (
-    <div
-      aria-hidden="true"
-      className="flex h-20 items-center justify-center overflow-hidden md:h-24"
-    >
+    <div aria-hidden="true" className="flex items-center justify-center px-6 py-3">
       <Image
-        src="/images/decor/botanical-divider.webp"
+        src={isUmbel ? "/images/botanical-kit/divider-umbel.webp" : "/images/botanical-kit/divider-heart.webp"}
         alt=""
-        width={460}
-        height={282}
-        className="max-w-none mix-blend-multiply"
+        width={isUmbel ? 1125 : 1129}
+        height={isUmbel ? 209 : 118}
+        className="pointer-events-none h-7 w-auto max-w-2xl select-none object-contain opacity-90 md:h-9"
       />
     </div>
   );

@@ -1,6 +1,8 @@
 node_modules/
 .next/
 out/
+.vercel/
+.env*.local
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
@@ -9,4 +11,13 @@ next-env.d.ts
 server.log
 _qa_*.png
 *.vsix
-���� ��������� ��������.txt
+овий текстовий документ.txt
+
+# Heavy local design drafts / raw sheets (not needed in GitHub/Vercel deploy)
+приклад.jpeg
+public/redesign/mockups/
+public/redesign/antigravity-kit/
+public/redesign/GEMINI_PROMPT_PACK.md
+public/redesign/decor/ChatGPT Image*.png
+public/redesign/decor/проміжки.png
+public/redesign/icons/нові іконки/

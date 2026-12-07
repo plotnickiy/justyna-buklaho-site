@@ -1,0 +1,80 @@
+{
+  "meetingTypes": [
+    {
+      "id": "individual",
+      "durationMin": 50,
+      "format": "both",
+      "icon": "/images/botanical-kit/help-perinatal.webp",
+      "title": {
+        "pl": "Konsultacja indywidualna",
+        "en": "Individual consultation"
+      },
+      "description": {
+        "pl": "Bezpieczna rozmowa dopasowana do Twoich potrzeb, okresu okołoporodowego i tempa zmian.",
+        "en": "Safe conversation tailored to your needs, perinatal period and pace of change."
+      }
+    },
+    {
+      "id": "parents",
+      "durationMin": 60,
+      "format": "both",
+      "icon": "/images/botanical-kit/help-parents.webp",
+      "title": {
+        "pl": "Konsultacja dla rodziców",
+        "en": "Parenting consultation"
+      },
+      "description": {
+        "pl": "Praktyczne wsparcie w codziennych wyzwaniach wychowawczych, relacji z dzieckiem i granicach.",
+        "en": "Practical support in everyday parenting challenges, parent-child bond and boundaries."
+      }
+    },
+    {
+      "id": "empathy",
+      "durationMin": 50,
+      "format": "both",
+      "icon": "/images/botanical-kit/help-empathy.webp",
+      "title": {
+        "pl": "Sesja empatii",
+        "en": "Empathy session"
+      },
+      "description": {
+        "pl": "Głębokie wysłuchanie, uważna przestrzeń bez oceniania i powrót do wewnętrznej równowagi.",
+        "en": "Deep listening, attentive space without judgment and returning to inner balance."
+      }
+    },
+    {
+      "id": "crisis",
+      "durationMin": 60,
+      "format": "both",
+      "icon": "/images/botanical-kit/help-crisis.webp",
+      "title": {
+        "pl": "Interwencja kryzysowa",
+        "en": "Crisis intervention"
+      },
+      "description": {
+        "pl": "Pilne wsparcie psychologiczne w nagłych, trudnych momentach i silnym przeciążeniu.",
+        "en": "Focused psychological support during sudden difficult moments and emotional overwhelm."
+      }
+    }
+  ],
+  "slots": [
+    { "id": "s-1209-1", "date": "2026-12-09", "time": "10:00", "format": "both", "meetingTypeIds": ["individual", "parents", "empathy"] },
+    { "id": "s-1209-2", "date": "2026-12-09", "time": "16:30", "format": "stationary", "meetingTypeIds": ["individual", "crisis"] },
+    { "id": "s-1210-1", "date": "2026-12-10", "time": "09:30", "format": "online", "meetingTypeIds": ["individual", "parents", "empathy", "crisis"] },
+    { "id": "s-1210-2", "date": "2026-12-10", "time": "13:00", "format": "both", "meetingTypeIds": ["individual", "empathy"] },
+    { "id": "s-1212-1", "date": "2026-12-12", "time": "10:00", "format": "stationary", "meetingTypeIds": ["parents", "individual"] },
+    { "id": "s-1212-2", "date": "2026-12-12", "time": "11:30", "format": "stationary", "meetingTypeIds": ["individual", "empathy", "crisis"] },
+    { "id": "s-1215-1", "date": "2026-12-15", "time": "11:00", "format": "both", "meetingTypeIds": ["individual", "parents", "empathy"] },
+    { "id": "s-1215-2", "date": "2026-12-15", "time": "17:00", "format": "online", "meetingTypeIds": ["empathy", "crisis", "parents"] },
+    { "id": "s-1217-1", "date": "2026-12-17", "time": "09:00", "format": "stationary", "meetingTypeIds": ["individual", "crisis"] },
+    { "id": "s-1217-2", "date": "2026-12-17", "time": "15:00", "format": "both", "meetingTypeIds": ["individual", "parents", "empathy"] },
+    { "id": "s-1219-1", "date": "2026-12-19", "time": "13:30", "format": "online", "meetingTypeIds": ["parents", "empathy"] },
+    { "id": "s-1222-1", "date": "2026-12-22", "time": "10:30", "format": "both", "meetingTypeIds": ["individual", "parents", "crisis"] },
+    { "id": "s-1222-2", "date": "2026-12-22", "time": "16:00", "format": "online", "meetingTypeIds": ["empathy", "individual"] },
+    { "id": "s-0105-1", "date": "2027-01-05", "time": "10:00", "format": "both", "meetingTypeIds": ["individual", "parents", "empathy", "crisis"] },
+    { "id": "s-0105-2", "date": "2027-01-05", "time": "16:30", "format": "stationary", "meetingTypeIds": ["individual", "parents"] },
+    { "id": "s-0107-1", "date": "2027-01-07", "time": "11:00", "format": "online", "meetingTypeIds": ["individual", "empathy", "crisis"] },
+    { "id": "s-0112-1", "date": "2027-01-12", "time": "09:30", "format": "stationary", "meetingTypeIds": ["individual", "parents", "empathy"] },
+    { "id": "s-0112-2", "date": "2027-01-12", "time": "17:00", "format": "both", "meetingTypeIds": ["parents", "crisis", "empathy"] }
+  ]
+}

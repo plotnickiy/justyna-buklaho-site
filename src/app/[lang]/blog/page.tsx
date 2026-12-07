@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostCard } from "@/components/blog/PostCard";
+import { BlogList } from "@/components/blog/BlogList";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getPostCategories } from "@/lib/blog";
 
 export async function generateMetadata({
   params,
@@ -29,27 +29,20 @@ export default async function BlogPage({
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const posts = getAllPosts(lang);
+  const categories = getPostCategories(lang);
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-14 md:py-18 lg:px-12">
       <div className="text-center">
-        <h1 className="font-serif text-[26px] uppercase tracking-[0.28em] text-pine md:text-[30px]">
+        <h1 className="font-serif text-2xl uppercase tracking-[0.26em] text-pine md:text-3xl">
           {dict.blog.title}
         </h1>
-        <p className="mx-auto mt-5 max-w-[480px] text-[14px] leading-relaxed text-bark/85">
+        <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-bark">
           {dict.blog.subtitle}
         </p>
       </div>
 
-      {posts.length > 0 ? (
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <PostCard key={post.slug} post={post} lang={lang} dict={dict} />
-          ))}
-        </div>
-      ) : (
-        <p className="mt-12 text-center text-[14px] text-bark/80">{dict.blog.backToBlog}</p>
-      )}
+      <BlogList posts={posts} categories={categories} lang={lang} dict={dict} />
     </div>
   );
 }

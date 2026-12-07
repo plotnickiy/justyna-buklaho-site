@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { CTAButton, GhostLink } from "@/components/ui/CTAButton";
+import Link from "next/link";
+import { CTAButton } from "@/components/ui/CTAButton";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/pl";
 
@@ -9,57 +10,64 @@ interface HeroProps {
 }
 
 /**
- * Editorial hero built around general-justyna.jpg: the photo already contains
- * the watercolor background and a large negative space on the left, where the
- * heading lives. Desktop = text inside the image's negative space; mobile =
- * text above a right-focused crop.
+ * Unified proportional Hero for desktop, tablet, and mobile:
+ * Scales proportionally with viewport width/zoom, places heading on the left
+ * over the sunlit portrait, and uses a single compact booking icon button at the bottom-left on mobile.
  */
 export function Hero({ lang, dict }: HeroProps) {
   return (
-    <section className="relative">
-      {/* Desktop / tablet: single composition — text inside the image's left negative space */}
-      <div className="relative hidden md:block">
+    <section className="relative bg-cream">
+      <div className="relative mx-auto flex aspect-[16/11] w-full max-w-6xl items-center overflow-hidden sm:aspect-[16/9.5] md:aspect-[16/8.5]">
         <Image
           src="/images/general-justyna.jpg"
           alt={dict.hero.imageAlt}
-          width={1600}
-          height={1067}
+          fill
           priority
-          sizes="(min-width: 1280px) calc(100vw - 300px), (min-width: 1024px) calc(100vw - 280px), 100vw"
-          className="h-auto w-full select-none"
+          sizes="(min-width: 1280px) 1152px, 100vw"
+          className="object-cover object-[76%_16%] select-none lg:object-[78%_16%]"
         />
-        <div className="absolute inset-y-0 left-0 flex items-center">
-          <div className="max-w-[48%] px-6 md:px-8 lg:max-w-[44%] lg:px-10 xl:max-w-[42%] xl:px-16">
-            <h1 className="font-serif text-[28px] font-medium leading-[1.25] text-pine md:text-[30px] lg:text-[38px] xl:text-[46px]">
-              {dict.hero.title}
-            </h1>
-            <div className="mt-6 flex flex-col items-start gap-4 md:mt-7 lg:mt-8">
-              <CTAButton href={`/${lang}/rezerwacja`} label={dict.hero.cta} />
-              <GhostLink href={`/${lang}/warunki-konsultacji`} label={dict.hero.conditions} />
-            </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Mobile: text first, then a right-focused crop that keeps the face intact */}
-      <div className="md:hidden">
-        <div className="px-5 pt-8">
-          <h1 className="font-serif text-[28px] font-medium leading-[1.26] text-pine sm:text-[32px]">
+        {/* Soft watercolor blends (left readability, right dissolve, smooth bottom transition) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[64%] bg-gradient-to-r from-cream via-cream/85 via-55% to-transparent sm:w-[58%] md:w-[56%]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-cream to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-cream via-cream/75 to-transparent sm:h-24 md:h-32"
+        />
+
+        <div className="relative z-10 w-[60%] px-4 py-5 sm:w-[56%] sm:px-6 md:w-[52%] md:px-8 lg:px-12">
+          <h1 className="font-serif text-lg font-medium leading-snug text-pine sm:text-2xl md:text-3xl lg:text-4xl">
             {dict.hero.title}
           </h1>
-          <div className="mt-6 flex flex-col items-start gap-4">
+
+          {/* Tablet / Desktop CTA button */}
+          <div className="mt-5 hidden items-center md:flex">
             <CTAButton href={`/${lang}/rezerwacja`} label={dict.hero.cta} />
-            <GhostLink href={`/${lang}/warunki-konsultacji`} label={dict.hero.conditions} />
           </div>
         </div>
-        <div className="relative mt-6 aspect-[4/3] w-full">
-          <Image
-            src="/images/general-justyna.jpg"
-            alt={dict.hero.imageAlt}
-            fill
-            sizes="100vw"
-            className="object-cover object-[74%_22%]"
-          />
+
+        {/* Mobile (< md): single compact circular booking icon button tucked into the bottom-left of the photo */}
+        <div className="absolute bottom-2.5 left-4 z-20 flex items-center md:hidden">
+          <Link
+            href={`/${lang}/rezerwacja`}
+            aria-label={dict.hero.cta}
+            title={dict.hero.cta}
+            className="grid h-10 w-10 place-items-center rounded-full bg-pine text-cream shadow-sm transition-transform active:scale-95 hover:bg-pine-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          >
+            <Image
+              src="/redesign/icons/icon-calendar.svg"
+              alt=""
+              width={18}
+              height={18}
+              className="h-4.5 w-4.5"
+            />
+          </Link>
         </div>
       </div>
     </section>

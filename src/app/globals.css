@@ -31,10 +31,16 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 72px;
 }
 
-/* Watercolor mustard sidebar from the mockup */
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 20px;
+  }
+}
+
+/* Watercolor mustard sidebar from the mockup (static, no internal scrollbar) */
 .sidebar-watercolor {
   background-image:
     radial-gradient(90% 42% at 18% 6%, rgba(214, 172, 74, 0.55), transparent 70%),
@@ -42,25 +48,22 @@ section[id] {
     radial-gradient(100% 46% at 30% 55%, rgba(233, 199, 105, 0.7), transparent 75%),
     radial-gradient(130% 55% at 70% 92%, rgba(216, 178, 84, 0.6), transparent 72%),
     linear-gradient(175deg, #f0dd9f 0%, #e9c968 38%, #eccd72 62%, #e5c262 100%);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(46, 91, 51, 0.25) transparent;
 }
 
-.sidebar-watercolor::-webkit-scrollbar {
-  width: 4px;
+/* Warm honey-cream wash harmonizing with the sidebar for Offer */
+.section-watercolor-warm {
+  background-image:
+    radial-gradient(85% 55% at 12% 18%, rgba(246, 231, 183, 0.45), transparent 72%),
+    radial-gradient(90% 60% at 88% 82%, rgba(233, 199, 105, 0.24), transparent 75%),
+    linear-gradient(180deg, #f8f1e6 0%, #f5e9c8 50%, #f8f1e6 100%);
 }
 
-.sidebar-watercolor::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.sidebar-watercolor::-webkit-scrollbar-thumb {
-  background: rgba(46, 91, 51, 0.2);
-  border-radius: 9999px;
-}
-
-.sidebar-watercolor::-webkit-scrollbar-thumb:hover {
-  background: rgba(46, 91, 51, 0.35);
+/* Richer golden-mustard watercolor wash for Contact & Footer echoing the left sidebar */
+.section-watercolor-gold {
+  background-image:
+    radial-gradient(90% 60% at 16% 20%, rgba(246, 231, 183, 0.65), transparent 72%),
+    radial-gradient(85% 55% at 86% 78%, rgba(216, 178, 84, 0.32), transparent 74%),
+    linear-gradient(180deg, #f6eccf 0%, #f0dfa8 55%, #f4e6be 100%);
 }
 
 /* Blog article typography */

@@ -15,30 +15,36 @@ export interface PostMeta {
   /** ISO date, yyyy-mm-dd */
   date: string;
   excerpt: string;
+  category: string;
+  readingTimeMin: number;
 }
 
 export interface Post extends PostMeta {
   contentHtml: string;
 }
 
-/**
- * Local MDX/markdown repository — the default implementation of the blog
- * data source. To move to a CMS later, re-implement the three exported
- * functions against the CMS API; no UI component needs to change.
- */
 const contentDir = path.join(process.cwd(), "content", "blog");
+
+function estimateReadingTime(markdownBody: string): number {
+  const words = markdownBody.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 180));
+}
 
 function parsePostFile(lang: Locale, fileName: string): PostMeta | null {
   const filePath = path.join(contentDir, lang, fileName);
+  if (!fs.existsSync(filePath)) return null;
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
   if (!data.title || !data.date) return null;
+  const fallbackCategory = lang === "pl" ? "Refleksje" : "Reflections";
   return {
     slug: fileName.replace(/\.mdx?$/, ""),
     lang,
     title: String(data.title),
     date: String(data.date),
     excerpt: String(data.excerpt ?? ""),
+    category: String(data.category ?? fallbackCategory),
+    readingTimeMin: estimateReadingTime(content),
   };
 }
 
@@ -62,6 +68,14 @@ export function getAllPosts(lang: Locale): PostMeta[] {
 
 export function getLatestPosts(lang: Locale, count: number): PostMeta[] {
   return getAllPosts(lang).slice(0, count);
+}
+
+export function getPostCategories(lang: Locale): string[] {
+  const seen = new Set<string>();
+  for (const post of getAllPosts(lang)) {
+    if (post.category) seen.add(post.category);
+  }
+  return Array.from(seen);
 }
 
 export function getPost(lang: Locale, slug: string): Post | null {

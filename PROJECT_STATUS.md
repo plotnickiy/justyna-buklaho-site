@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md — Поточний стан проєкту Justyna Bukłaho
 
-> **Останнє оновлення**: 30.10.2026  
-> **Робоча гілка Git**: `redesign-agent-proposal`  
-> **Базова гілка**: `main`
+> **Останнє оновлення**: 07.12.2026 (підготовка репозиторію до GitHub + Vercel: `metadataBase`, `.gitignore`, чистий коміт у `redesign-agent-proposal` і злиття в `master`)  
+> **Робоча гілка Git**: `master` (злито з `redesign-agent-proposal`)  
+> **Базова гілка**: `master`
 
 ---
 
@@ -15,84 +15,141 @@
   * **Стилізація**: Tailwind CSS `4.1.11` (змінні у `@theme` в `src/app/globals.css`)
   * **Мови контенту**: Двомовний — **PL** (польська, основна) та **EN** (англійська)
   * **Шрифти**: Google Fonts — Cormorant Garamond (serif, заголовки) + Lato (sans, текст)
-* **Менеджер пакетів**: `npm` (наявний `package-lock.json`).
-* **Основні команди**:
-  * `npm run dev` — запуск dev-сервера (`http://localhost:3000`)
-  * `npm run build` — перевірка production-збірки (перевіряє всі 17 SSG-сторінок)
-  * `npm run start` — запуск production-сервера
-  * `npm run optimize:images` — скрипт оптимізації зображень (`scripts/optimize-images.mjs`)
+* **Система скілів агента (`.agent/skills/`)**:
+  * [`.agent/skills/nextjs-tailwind.md`](./.agent/skills/nextjs-tailwind.md) — правила Next.js App Router, сувора шкала Tailwind CSS та правила для зображень.
+  * [`.agent/skills/accessibility-a11y.md`](./.agent/skills/accessibility-a11y.md) — стандарт WCAG 2.1 AA, `focus-visible`, семантика та `aria-label`.
+  * [`.agent/skills/workflow-sync.md`](./.agent/skills/workflow-sync.md) — регламент верифікації `npm run build`, оновлення `PROJECT_STATUS.md` та запуску `sync_to_flash.bat`.
 
 ---
 
 ## 2. Поточний стан Git та історія змін
 
 * **Активна гілка**: `redesign-agent-proposal`
-* **Останній коміт**:
+* **Останні етапи**:
+  * Впровадження модульної системи скілів `.agent/skills/` (`nextjs-tailwind.md`, `accessibility-a11y.md`, `workflow-sync.md`) та стандартизація класів Tailwind (05.11.2026, ноутбук).
+  * Адаптація візуальної композиції, сайдбара, Hero та структури секцій під цільовий референс `приклад.jpeg` (05.11.2026, ноутбук).
   * `e58d3d7` — `feat(ux-ui): improve accessibility, tablet layout, language switch and interactions`
-* **Базовий коміт**:
   * `ea18e96` — `Initial project snapshot`
 
 ---
 
-## 3. Результати останнього аудиту та реалізовані покращення
+## 3. Реалізовані зміни (сесія 05.11.2026, ноутбук)
 
-Було проведено комплексний UX/UI, фронтенд та a11y-аудит, після чого реалізовано наступні покращення:
+1. **Створення системи скілів `.agent/skills/`**:
+   * Створено [`.agent/skills/nextjs-tailwind.md`](./.agent/skills/nextjs-tailwind.md), [`.agent/skills/accessibility-a11y.md`](./.agent/skills/accessibility-a11y.md) та [`.agent/skills/workflow-sync.md`](./.agent/skills/workflow-sync.md).
+   * Посилання на скіли прописано у [`ANTIGRAVITY_WORKFLOW.md`](./ANTIGRAVITY_WORKFLOW.md) та [`AGENTS.md`](./AGENTS.md) для автоматичного зчитування на початку кожної сесії.
+   * Компоненти головної сторінки очищено від дробових micro-класів (`text-[12.5px]` тощо) та переведено на стандартну шкалу Tailwind (`text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`).
 
-1. **Критичний UX-баг перемикача мов (PL / EN)**:
-   * *Файли*: `src/components/layout/Sidebar.tsx`, `src/components/layout/MobileHeader.tsx`
-   * *Виправлення*: Запроваджено функцію `getLangHref(target)`. Тепер при виборі польської або англійської мови на будь-якій підсторінці (наприклад, `/en/warunki-konsultacji` або статті блогу) користувач залишається на відповідній сторінці (`/pl/warunki-konsultacji`), а не викидається на корінь сайту.
-2. **Адаптивність першого екрана (Hero) на планшетах (768px – 1023px)**:
-   * *Файл*: `src/components/sections/Hero.tsx`
-   * *Виправлення*: Збалансовано ширину текстової колонки (`max-w-[48%]`) та плавне масштабування шрифту H1 (`text-[28px] md:text-[30px] lg:text-[38px] xl:text-[46px]`). Текст не перекриває портрет Юстини і розташовується у вільному акварельному просторі.
-3. **Оптимізація Hero LCP та усунення подвійного завантаження**:
-   * *Файл*: `src/components/sections/Hero.tsx`
-   * *Виправлення*: Знято надлишковий атрибут `priority` з прихованого мобільного блоку зображення, що прибрало подвійний SSR-прелоад важкого зображення.
-4. **Клікабельність карток блогу (Fitts's Law)**:
-   * *Файл*: `src/components/blog/PostCard.tsx`
-   * *Виправлення*: Вся площа картки тепер є інтерактивним посиланням (`after:absolute after:inset-0`). Стрілка «Читати далі» отримала мікроанімацію при наведенні.
-5. **Інтерактивна адреса в блоці контактів**:
-   * *Файл*: `src/components/sections/Contact.tsx`
-   * *Виправлення*: Адреса кабінету в Августові стала прямим посиланням на Google Maps із підказкою `Zobacz na mapie ↗` / `Open in Google Maps ↗`.
-6. **Усунення зсуву контенту (CLS) на сторінці бронювання**:
-   * *Файл*: `src/components/booking/BookingFlow.tsx`
-   * *Виправлення*: Прибрано початкове значення `null`, через яке сторінка `/rezerwacja` миготіла пустотою. Інформаційний блок із контактами рендериться миттєво під час SSR.
-7. **Оптимізація висоти десктопного сайдбара**:
-   * *Файли*: `src/components/layout/Sidebar.tsx`, `src/app/globals.css`
-   * *Виправлення*: Зменшено вертикальну висоту декоративної рослини (`max-h-[110px]` / `max-h-[140px]`), прибрано постійний вертикальний скрол на екранах ноутбуків із висотою 768px. Додано тонкий (4px) стилізований скролбар.
-8. **Доступність (a11y) та клавіатурна навігація**:
-   * *Файли*: `src/components/ui/CTAButton.tsx`, `src/components/layout/MobileHeader.tsx`, `src/components/layout/Sidebar.tsx`
-   * *Виправлення*: Додано стани `focus-visible` для клавіатури, мобільне меню закривається клавішею `Escape` і кліком по backdrop, розділено `aria-label` для мови («Wybór języka») та меню («Menu»).
-9. **Контрастність кольорів (WCAG AAA)**:
-   * *Файли*: `src/components/blog/PostCard.tsx`, `src/app/[lang]/blog/[slug]/page.tsx`, `src/components/layout/Footer.tsx`
-   * *Виправлення*: Дата публікації та технічні підписи замінені на контрастний зелений `text-pine/90` замість бляклого золота на білому фоні. Збільшено мікро-шрифти з 8.5px до 10–11.5px.
+2. **Статичний лівий сайдбар без внутрішнього скролу (`src/components/layout/Sidebar.tsx`, `src/app/globals.css`)**:
+   * Сайдбар переведено у строгий режим `h-screen overflow-hidden flex flex-col justify-between` без власної вертикальної смуги прокрутки.
+   * Ботанічну ілюстрацію (`botanical-vertical-spray-bright.webp`) винесено в `pointer-events-none absolute` шар, щоб декор ніколи не виштовхував контент.
+
+3. **Логіка дерева сайту та активні стани для PL та EN (`src/components/layout/Sidebar.tsx`, `src/components/layout/MobileHeader.tsx`, `src/app/[lang]/page.tsx`)**:
+   * Обидві мовні версії (`/pl` та `/en`) мають дзеркальну логіку та ідентичні якорні посилання на всі 6 секцій головної сторінки (`#w-czym-pomagam`, `#jak-wyglada-wsparcie`, `#o-mnie`, `#oferta`, `#publikacje`, `#kontakt`).
+   * Перший пункт дерева (`#w-czym-pomagam`) активний одразу при відкритті сторінки у верхній зоні Hero.
+
+4. **Адаптивність фотографії та композиція Hero (`src/components/sections/Hero.tsx`)**:
+   * Плавне масштабування портрета під розміри вікна браузера (`md:h-[clamp(410px,43vw,580px)] md:max-h-[76vh] md:min-h-[400px]`, `object-cover object-[76%_16%] lg:object-[78%_16%]`), фірмовий роздільник `──────── ♡ ────────` під `h1` та ботанічний декор у куті.
+
+5. **Розділення `HelpAndProcess.tsx` на дві окремі повноширинні секції (`#w-czym-pomagam` та `#jak-wyglada-wsparcie`)** та оновлення секцій `About`, `Offer`, `Contact`, `SectionHeading`, `SectionDivider`, `Footer` під референс `приклад.jpeg`.
+
+6. **Аудит графічних ресурсів `public/redesign/` та створення 5 повносторінкових візуальних макетів сайту на базі `mockup.png` (06.11.2026)**:
+   * Проведено повний аналіз існуючих акварельних та векторних файлів у `public/redesign/decor/`, `public/redesign/icons/` та `public/images/decor/bright/`.
+   * Згенеровано 5 повносторінкових макетів усього сайту (`public/redesign/mockups/full_site_option_1..5.png`) для наочного вибору цільового оформлення роздільників, іконок та карток.
+
+7. **Генерація авторського ботанічно-акварельного набору Antigravity Kit та пакета промптів для Gemini / Flow (07.12.2026)**:
+   * Згенеровано 5 стилістично узгоджених акварельних аркушів на чисто білому фоні (`#FFFFFF`) у єдиній палітрі сайту (`pine`, `sage`, `fern`, `gold`, `ochre`): [`public/redesign/antigravity-kit/sheet_01_logo_accents.png`](./public/redesign/antigravity-kit/sheet_01_logo_accents.png) – [`sheet_05_dividers_contact.png`](./public/redesign/antigravity-kit/sheet_05_dividers_contact.png).
+   * Створено [`public/redesign/GEMINI_PROMPT_PACK.md`](./public/redesign/GEMINI_PROMPT_PACK.md) зі Style Lock та 5 промптами для генерації альтернативних варіацій у Gemini / Flow.
+
+8. **Етап 1 — Нарізка у прозорі WebP та повна інтеграція акварельного набору в сайт (07.12.2026)**:
+   * Написано скрипт [`scripts/slice-botanical-kit.mjs`](./scripts/slice-botanical-kit.mjs), який програмно перевів білий фон 5 аркушів у прозорий alpha-канал і нарізав 20 оптимізованих файлів у [`public/images/botanical-kit/`](./public/images/botanical-kit).
+   * Оновлено [`Sidebar.tsx`](./src/components/layout/Sidebar.tsx), [`MobileHeader.tsx`](./src/components/layout/MobileHeader.tsx), [`Hero.tsx`](./src/components/sections/Hero.tsx), [`HelpAndProcess.tsx`](./src/components/sections/HelpAndProcess.tsx), [`Offer.tsx`](./src/components/sections/Offer.tsx), [`Contact.tsx`](./src/components/sections/Contact.tsx), [`Footer.tsx`](./src/components/layout/Footer.tsx), [`SectionHeading.tsx`](./src/components/ui/SectionHeading.tsx), [`SectionDivider.tsx`](./src/components/ui/SectionDivider.tsx), [`CTAButton.tsx`](./src/components/ui/CTAButton.tsx), [`layout.tsx`](./src/app/[lang]/layout.tsx) та [`PostCard.tsx`](./src/components/blog/PostCard.tsx).
+
+9. **Етап 2 — Інтерактивний розклад вільних дат, календар групових подій та покращений блог (07.12.2026)**:
+   * **Вільні дати та типи зустрічей (`/[lang]/rezerwacja`)**: створено [`content/schedule/availability.json`](./content/schedule/availability.json), спільні календарні утиліти [`src/lib/calendar.ts`](./src/lib/calendar.ts), оновлено [`src/lib/booking.ts`](./src/lib/booking.ts) та [`BookingFlow.tsx`](./src/components/booking/BookingFlow.tsx) (фільтр типів зустрічей, календар місяця, слоти з підтримуваними видами консультацій та форма заявки з `mailto:`-підготовкою).
+   * **Календар групових подій (`/[lang]/wydarzenia` + `#wydarzenia`)**: створено [`content/events/pl.json`](./content/events/pl.json), [`content/events/en.json`](./content/events/en.json), [`src/lib/events.ts`](./src/lib/events.ts), [`EventsTeaser.tsx`](./src/components/sections/EventsTeaser.tsx), [`EventsCalendarView.tsx`](./src/components/events/EventsCalendarView.tsx) та сторінку [`src/app/[lang]/wydarzenia/page.tsx`](./src/app/[lang]/wydarzenia/page.tsx) (режими «Список / Календар», фільтр «Усі / Стаціонарно / Онлайн», модалка запису на групову подію).
+   * **Блог і навігація**: додано категорії та розрахунок часу читання в [`src/lib/blog.ts`](./src/lib/blog.ts), `content/blog/{pl,en}/*.mdx`, [`BlogList.tsx`](./src/components/blog/BlogList.tsx) та [`src/app/[lang]/blog/[slug]/page.tsx`](./src/app/[lang]/blog/[slug]/page.tsx); додано 7-й пункт дерева `Wydarzenia` / `Events` у `Sidebar.tsx` та `MobileHeader.tsx` зі збереженням `h-screen overflow-hidden`.
+   * **Перевірка збірки**: `npm run build` завершився успішно (`19/19` статичних SSG-сторінок).
+
+10. **Фінальне доопрацювання композиції та мобільної адаптації (07.12.2026)**:
+    * **Hero та Sidebar (`Hero.tsx`, `Sidebar.tsx`, `CTAButton.tsx`)**: на десктопі прибрано кнопку `Warunki konsultacji` з Hero, серце-роздільник під `<h1>` та кутовий декор; фото Hero масштабується пропорційно до ширини вікна/зуму й плавно перетікає в наступну секцію без `<SectionDivider>`; постійну кнопку `Umów konsultację` / `Book a consultation` додано в лівий сайдбар над `Warunki konsultacji`.
+    * **About & Offer (`About.tsx`, `Offer.tsx`, `layout.tsx`)**: заголовок із сердечком у `About` відцентровано над текстовою колонкою; фото `About` пропорційно масштабується й працює єдиним оверлеєм із текстом зліва на десктопі та мобільному; прибрано кнопки CTA з `Offer`, а права ботанічна гілка в `Offer` накладається вгору поверх низу фото `About`, з'єднуючи дві секції.
+    * **Акварельні фони секцій і ритм (`globals.css`, `page.tsx`, `EventsTeaser.tsx`, `BlogTeaser.tsx`, `Contact.tsx`, `Footer.tsx`)**: додано класи `.section-watercolor-warm` (для `Offer`) та `.section-watercolor-gold` (для `Contact` і `Footer` у тон лівої панелі); прибрано роздільник після `Offer` і сердечко під заголовком `Ostatnie publikacje` / `Latest publications`.
+    * **Мобільна компактність (`MobileHeader.tsx`, `HelpAndProcess.tsx`, `PostCard.tsx`, `Contact.tsx`, `Hero.tsx`)**: зменшено `PL / EN` перемикач у шапці (без наїзду на бренд); у Hero-секції прибрано кнопку та іконку `Warunki konsultacji` / `Consultation terms` повністю на мобільних і планшетах — у нижній частині фото Hero на мобільних залишено лише одну компактну круглу іконкову кнопку запису (`rezerwacja`), тоді як умови консультацій доступні в боковій панелі на десктопі та у випадаючому мобільному меню; у мобільному меню прибрано телефон, а обидві кнопки розташовано поруч у 2 колонки (кругла іконка + підпис під нею); `HelpSection` переведено в сітку `2×2`, `ProcessSection` — у горизонтальні кроки, `Contact` зафіксовано в **1 рядок (3 колонки)** на мобільних.
+    * **Перевірка збірки**: `npm run build` завершився успішно (`19/19` статичних SSG-сторінок, компіляція `8.0s`).
+
+11. **Підготовка до деплою на GitHub + Vercel (07.12.2026)**:
+    * **Автоматичний `metadataBase` ([`src/app/[lang]/layout.tsx`](./src/app/[lang]/layout.tsx))**: додано підтримку `VERCEL_PROJECT_PRODUCTION_URL` та `VERCEL_URL` як fallback для `NEXT_PUBLIC_SITE_URL`, щоб OpenGraph-зображення й canonical URL працювали на Vercel без додаткової ручної конфігурації.
+    * **Очищення репозиторію ([`.gitignore`](./.gitignore))**: виключено `.vercel/`, `.env*.local` та важкі локальні макети/чернетки (`public/redesign/mockups/`, `public/redesign/antigravity-kit/`, `приклад.jpeg` тощо) без видалення з диска чи флешки.
+    * **Git та фінальна збірка**: `npm run build` перевірено (`19/19` SSG-сторінок), зміни закомічено в `redesign-agent-proposal` і злито fast-forward у `master` — репозиторій готовий до `git push` у GitHub та імпорту в Vercel.
 
 ---
 
-## 4. Реєстр завдань
+## 4. Створені та відредаговані файли (сесія 05.11.2026)
+
+* `.agent/skills/nextjs-tailwind.md` *(новий)*
+* `.agent/skills/accessibility-a11y.md` *(новий)*
+* `.agent/skills/workflow-sync.md` *(новий)*
+* `ANTIGRAVITY_WORKFLOW.md`
+* `AGENTS.md`
+* `PROJECT_STATUS.md`
+* `src/components/layout/Sidebar.tsx`
+* `src/components/layout/MobileHeader.tsx`
+* `src/components/layout/Footer.tsx`
+* `src/components/sections/Hero.tsx`
+* `src/components/sections/HelpAndProcess.tsx`
+* `src/components/sections/About.tsx`
+* `src/components/sections/Offer.tsx`
+* `src/components/sections/BlogTeaser.tsx`
+* `src/components/sections/Contact.tsx`
+* `src/components/ui/CTAButton.tsx`
+* `src/components/ui/SectionHeading.tsx`
+* `src/components/ui/SectionDivider.tsx`
+* `src/app/[lang]/page.tsx`
+* `src/app/globals.css`
+* `public/redesign/antigravity-kit/sheet_01_logo_accents.png` *(новий, 07.12.2026)*
+* `public/redesign/antigravity-kit/sheet_02_help_icons.png` *(новий, 07.12.2026)*
+* `public/redesign/antigravity-kit/sheet_03_process_steps.png` *(новий, 07.12.2026)*
+* `public/redesign/antigravity-kit/sheet_04_large_branches.png` *(новий, 07.12.2026)*
+* `public/redesign/antigravity-kit/sheet_05_dividers_contact.png` *(новий, 07.12.2026)*
+* `public/redesign/GEMINI_PROMPT_PACK.md` *(новий, 07.12.2026)*
+* `scripts/slice-botanical-kit.mjs` *(новий, 07.12.2026)*
+* `public/images/botanical-kit/*.webp` *(20 прозорих WebP-файлів, 07.12.2026)*
+* `content/schedule/availability.json` *(новий, 07.12.2026)*
+* `content/events/pl.json`, `content/events/en.json` *(нові, 07.12.2026)*
+* `content/blog/{pl,en}/*.mdx` *(оновлено frontmatter: `category`)*
+* `src/lib/calendar.ts`, `src/lib/events.ts` *(нові, 07.12.2026)*
+* `src/lib/booking.ts`, `src/lib/blog.ts`
+* `src/i18n/pl.ts`, `src/i18n/en.ts`
+* `src/components/booking/BookingFlow.tsx`, `src/app/[lang]/rezerwacja/page.tsx`
+* `src/components/events/EventsCalendarView.tsx`, `src/components/sections/EventsTeaser.tsx`, `src/app/[lang]/wydarzenia/page.tsx` *(нові, 07.12.2026)*
+* `src/components/blog/PostCard.tsx`, `src/components/blog/BlogList.tsx`, `src/app/[lang]/blog/page.tsx`, `src/app/[lang]/blog/[slug]/page.tsx`
+* `src/app/[lang]/layout.tsx`, `src/app/[lang]/page.tsx`
+
+---
+
+## 5. Реєстр завдань
 
 ### Виконані завдання:
 - [x] Аналіз структури та залежностей проєкту після імпорту.
 - [x] UX/UI та фронтенд-аудит зі звітом пріоритетів.
 - [x] Створення гілки `redesign-agent-proposal` для безпечної розробки.
-- [x] Виправлення критичних багів навігації та адаптивності.
-- [x] Оптимізація a11y, типографіки, контрасту та швидкодії.
-- [x] Успішна перевірка збірки `npm run build` (17/17 сторінок SSG).
+- [x] Виправлення критичних багів навігації, доступності (a11y) та контрасту.
 - [x] Налаштування системи синхронізації для мобільної розробки (ПК ↔ Ноутбук).
+- [x] Детальний аналіз референсу `приклад.jpeg` та приведення всіх секцій у відповідність до нього.
+- [x] Фіксація лівого сайдбара (`h-screen overflow-hidden`, без власного скролу, `justify-between`).
+- [x] Реалізація адаптивного масштабування портрета в Hero (`clamp`, `vw/vh`, `object-position`).
+- [x] Розділення `HelpAndProcess` на 2 окремі секції (`#w-czym-pomagam` та `#jak-wyglada-wsparcie`) та налаштування scroll-spy для всіх 6 пунктів дерева (PL та EN).
+- [x] Створення модульної системи скілів `.agent/skills/` (`nextjs-tailwind.md`, `accessibility-a11y.md`, `workflow-sync.md`) та інтеграція в `ANTIGRAVITY_WORKFLOW.md` і `AGENTS.md`.
+- [x] Успішна перевірка production-збірки `npm run build` (17/17 сторінок SSG) та синхронізація на флешку (`sync_to_flash.bat`).
+- [x] Генерація 5 повносторінкових візуальних макетів сайту на базі `mockup.png` (`public/redesign/mockups/full_site_option_1..5.png`) для вибору єдиної системи акварельного декору та іконок.
+- [x] Генерація авторського акварельного набору (`public/redesign/antigravity-kit/sheet_01..05.png`) та підготовка пакета промптів для Gemini / Flow (`public/redesign/GEMINI_PROMPT_PACK.md`).
+- [x] **Етап 1**: Нарізка 5 акварельних аркушів у 20 прозорих WebP (`public/images/botanical-kit/`) та інтеграція в усі компоненти сайту.
+- [x] **Етап 2**: Інтерактивний календар вільних дат (`/[lang]/rezerwacja`), календар групових подій (`/[lang]/wydarzenia` + `#wydarzenia`), фільтрація категорій і час читання у блозі + успішна перевірка `npm run build` (`19/19` SSG).
+- [x] **Доробка композиції, пропорційності та мобільної версії**: єдині пропорційні оверлеї Hero/About, перенесення головної CTA в сайдбар, перекриття декору `Offer → About`, акварельні фони секцій, 1-рядковий мобільний `Contact` і компактні мобільні сітки.
+- [x] **Локальна підготовка Git для GitHub + Vercel**: налаштовано `metadataBase` під змінні Vercel, очищено `.gitignore`, виконано чистий коміт у `redesign-agent-proposal` та fast-forward злиття в `master`.
 
 ### Відкриті завдання (Next Steps):
-- [ ] **Візуальне погодження користувачем**: перегляд результатів у браузері на `http://localhost:3000`.
-- [ ] **Злиття в `main`**: після фінального схвалення оновлень об'єднати гілку `redesign-agent-proposal` в `main`.
-- [ ] **Future (після затвердження дизайну)**:
-  - Інтеграція реального календаря/сервісу онлайн-запису (Calendly / Cal.com або власний API).
-  - Підключення CMS для зручного редагування статей блогу без втручання в код.
-  - Налаштування продакшн-деплою на Vercel/Netlify та домену.
-
----
-
-## 5. Непорушні правила проєкту (CONSTRAINT)
-1. Спілкуватися з користувачем **українською мовою**.
-2. **Не використовувати stock images** — тільки автентичні фото Юстини та watercolor-assets.
-3. **Не видаляти та не перейменовувати наявні файли в `public/`**.
-4. Зберігати спокійний watercolor/botanical стиль (кремовий фон, хвойні акценти, стримане золото).
-5. Не робити несанкціонований масштабний редизайн без узгодження.
-6. Після будь-яких суттєвих змін завжди перевіряти збірку: `npm run build`.
+- [ ] **GitHub push + перший деплой на Vercel**: прив'язати remote `origin` (після створення порожнього репозиторію на GitHub), виконати `git push -u origin master` та імпортувати проєкт у Vercel.
+- [ ] **Етап 3 — Зручна панель керування для власниці (CMS) + реальні заявки**: підключення Sanity Studio (`/studio`) або Keystatic + Cal.com та відправка заявок через Resend замість `mailto:`.
+- [ ] **Етап 4 — Фінальний контент, RODO/SEO та власний домен**: заповнення фінальними матеріалами Юстини (PL/EN), політика конфіденційності / RODO, `sitemap.xml`, `robots.txt` та підключення власного домену на Vercel.

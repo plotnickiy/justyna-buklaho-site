@@ -1,48 +1,54 @@
 import Image from "next/image";
-import { CTAButton, GhostLink } from "@/components/ui/CTAButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/pl";
 
 interface OfferProps {
-  lang: Locale;
   dict: Dictionary;
 }
 
-export function Offer({ lang, dict }: OfferProps) {
+/**
+ * "Oferta / konsultacje" section (#oferta):
+ * Warm honey-cream watercolor background with the botanical branch rising over
+ * the bottom-right edge of the About portrait to visually bridge both sections.
+ */
+export function Offer({ dict }: OfferProps) {
   return (
-    <section id="oferta" className="relative overflow-hidden">
+    <section
+      id="oferta"
+      className="section-watercolor-warm relative z-20 py-12 md:py-16"
+    >
       <Image
-        src="/images/decor/bright/botanical-vertical-spray-bright.webp"
+        src="/images/botanical-kit/branch-sidebar.webp"
         alt=""
-        width={300}
-        height={950}
-        className="pointer-events-none absolute -right-8 bottom-0 hidden h-auto w-[230px] mix-blend-multiply lg:block"
+        width={240}
+        height={691}
+        className="pointer-events-none absolute -top-16 right-0 z-30 h-auto w-28 opacity-90 mix-blend-multiply sm:-top-24 sm:w-36 md:-top-32 md:w-44 lg:-top-40 lg:right-2 lg:w-52"
       />
-      <div className="relative mx-auto max-w-6xl px-6 py-16 md:py-20 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-12">
         <SectionHeading title={dict.offer.title} />
-        <div className="mt-12 grid items-center gap-10 md:grid-cols-[1fr_1fr] lg:pr-28">
-          <div className="rounded-3xl border border-gold/35 bg-cream-soft px-8 py-10 text-center shadow-[0_2px_24px_-14px_rgba(46,91,51,0.18)]">
+        <div className="mt-8 grid items-center gap-6 md:mt-10 md:grid-cols-[1.12fr_0.88fr] md:gap-10 lg:pr-24">
+          <div className="flex items-center gap-5 rounded-2xl border border-gold/35 bg-cream-soft/90 px-6 py-6 shadow-[0_4px_24px_-12px_rgba(46,91,51,0.15)] sm:gap-6 sm:px-8 sm:py-8">
             <Image
-              src="/redesign/decor/decor-sprig.svg"
+              src="/images/botanical-kit/branch-offer-sprig.webp"
               alt=""
-              width={34}
-              height={68}
-              className="mx-auto h-[68px] w-auto"
+              width={266}
+              height={579}
+              className="h-24 w-auto shrink-0 object-contain sm:h-28"
             />
-            <h3 className="mt-5 font-serif text-[17px] font-semibold uppercase leading-[1.6] tracking-[0.2em] text-pine">
-              {dict.offer.cardTitle}
-            </h3>
-            <p className="mx-auto mt-3 max-w-[280px] text-[13.5px] leading-[1.7]">
-              {dict.offer.cardText}
-            </p>
-          </div>
-          <div>
-            <p className="max-w-[420px] text-[14.5px] leading-[1.9]">{dict.offer.text}</p>
-            <div className="mt-7 flex flex-col items-start gap-4">
-              <CTAButton href={`/${lang}/rezerwacja`} label={dict.offer.cta} />
-              <GhostLink href={`/${lang}/warunki-konsultacji`} label={dict.offer.conditions} />
+            <div className="text-left">
+              <h3 className="font-serif text-base font-semibold uppercase leading-snug tracking-[0.16em] text-pine md:text-lg">
+                {dict.offer.cardTitle}
+              </h3>
+              <p className="mt-2 max-w-[300px] text-sm leading-relaxed text-bark">
+                {dict.offer.cardText}
+              </p>
             </div>
+          </div>
+
+          <div className="px-1 md:px-2">
+            <p className="max-w-[420px] font-serif text-base leading-relaxed text-pine sm:text-lg">
+              {dict.offer.text}
+            </p>
           </div>
         </div>
       </div>

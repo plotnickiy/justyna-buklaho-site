@@ -1,7 +1,8 @@
 import { Hero } from "@/components/sections/Hero";
-import { HelpAndProcess } from "@/components/sections/HelpAndProcess";
+import { HelpSection, ProcessSection } from "@/components/sections/HelpAndProcess";
 import { About } from "@/components/sections/About";
 import { Offer } from "@/components/sections/Offer";
+import { EventsTeaser } from "@/components/sections/EventsTeaser";
 import { BlogTeaser } from "@/components/sections/BlogTeaser";
 import { Contact } from "@/components/sections/Contact";
 import { SectionDivider } from "@/components/ui/SectionDivider";
@@ -42,13 +43,14 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero lang={lang} dict={dict} />
-      <SectionDivider />
-      <HelpAndProcess dict={dict} />
+      <HelpSection dict={dict} />
+      <SectionDivider variant="umbel" />
+      <ProcessSection dict={dict} />
       <About dict={dict} />
-      <SectionDivider />
-      <Offer lang={lang} dict={dict} />
+      <Offer dict={dict} />
+      <EventsTeaser lang={lang} dict={dict} />
+      <SectionDivider variant="heart" />
       <BlogTeaser lang={lang} dict={dict} />
-      <SectionDivider />
       <Contact dict={dict} />
     </>
   );

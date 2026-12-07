@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ev-krag-rodzicow",
+    "date": "2026-12-14",
+    "time": "17:30–19:30",
+    "format": "stationary",
+    "location": "Stationary office, Augustów",
+    "title": "Parents Support Circle — closeness without pressure",
+    "description": "An intimate gathering over tea about everyday exhaustion, emotional co-regulation and building safe attachment without guilt.",
+    "spotsTotal": 8,
+    "spotsLeft": 4
+  },
+  {
+    "id": "ev-warsztat-emocje",
+    "date": "2026-12-19",
+    "time": "10:00–12:00",
+    "format": "online",
+    "location": "Online (Zoom)",
+    "title": "Online workshop: Staying calm through a child's big emotions",
+    "description": "Practical tools grounded in empathy and nervous-system awareness: how to accompany anger and tears while keeping your own steadiness.",
+    "spotsTotal": 15,
+    "spotsLeft": 7
+  },
+  {
+    "id": "ev-grupa-okoloporodowa",
+    "date": "2027-01-11",
+    "time": "11:00–12:30",
+    "format": "stationary",
+    "location": "Stationary office, Augustów",
+    "title": "Support group: Pregnancy, birth and the first year",
+    "description": "A safe circle for expectant and new mothers to talk openly about transition, anxiety, recovery and gentle motherhood.",
+    "spotsTotal": 6,
+    "spotsLeft": 3
+  },
+  {
+    "id": "ev-spotkanie-empatia",
+    "date": "2027-01-24",
+    "time": "18:00–19:30",
+    "format": "online",
+    "location": "Online (Zoom)",
+    "title": "Empathy gathering: Rebuilding calm and everyday boundaries",
+    "description": "An evening group session focused on attentive self-listening, setting gentle boundaries and restoring inner steadiness.",
+    "spotsTotal": 12,
+    "spotsLeft": 5
+  }
+]

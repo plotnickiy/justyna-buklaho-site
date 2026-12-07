@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/pl";
-import { site } from "@/lib/site";
 
 interface MobileHeaderProps {
   lang: Locale;
@@ -44,33 +43,46 @@ export function MobileHeader({ lang, dict }: MobileHeaderProps) {
     { label: dict.nav.support, href: `/${lang}#jak-wyglada-wsparcie` },
     { label: dict.nav.about, href: `/${lang}#o-mnie` },
     { label: dict.nav.offer, href: `/${lang}#oferta` },
+    { label: dict.nav.events, href: `/${lang}#wydarzenia` },
+    { label: dict.nav.blog, href: `/${lang}#publikacje` },
     { label: dict.nav.contact, href: `/${lang}#kontakt` },
-    { label: dict.nav.blog, href: `/${lang}/blog` },
   ];
 
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-gold/25 bg-cream/95 backdrop-blur-sm lg:hidden">
-        <div className="flex items-center justify-between px-5 py-3">
-          <Link href={`/${lang}`} className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine">
-            <Image src="/redesign/icons/logo.svg" alt="" width={34} height={32} className="h-auto w-[34px]" />
-            <span className="flex flex-col">
-              <span className="font-serif text-[15px] font-medium uppercase tracking-[0.18em] text-pine">
+        <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
+          <Link
+            href={`/${lang}`}
+            className="flex min-w-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          >
+            <Image
+              src="/images/botanical-kit/logo-umbel.webp"
+              alt=""
+              width={32}
+              height={40}
+              className="h-8 w-auto shrink-0 object-contain"
+            />
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate font-serif text-sm font-medium uppercase tracking-[0.12em] text-pine">
                 Justyna Bukłaho
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-pine/85">
+              <span className="truncate text-xs font-medium tracking-[0.08em] text-pine/85">
                 {dict.brand.role}
               </span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-4">
-            <nav aria-label={dict.sidebar.language} className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em]">
+          <div className="flex shrink-0 items-center gap-2">
+            <nav
+              aria-label={dict.sidebar.language}
+              className="flex items-center gap-0.5 rounded-full border border-pine/25 bg-cream-soft px-2 py-1 text-xs font-bold uppercase tracking-[0.06em]"
+            >
               <Link
                 href={getLangHref("pl")}
                 aria-current={lang === "pl" ? "true" : undefined}
                 className={`rounded px-1 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine ${
-                  lang === "pl" ? "text-pine font-extrabold" : "text-pine/50 hover:text-pine"
+                  lang === "pl" ? "text-pine font-extrabold" : "text-pine/55 hover:text-pine"
                 }`}
               >
                 PL
@@ -82,7 +94,7 @@ export function MobileHeader({ lang, dict }: MobileHeaderProps) {
                 href={getLangHref("en")}
                 aria-current={lang === "en" ? "true" : undefined}
                 className={`rounded px-1 py-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine ${
-                  lang === "en" ? "text-pine font-extrabold" : "text-pine/50 hover:text-pine"
+                  lang === "en" ? "text-pine font-extrabold" : "text-pine/55 hover:text-pine"
                 }`}
               >
                 EN
@@ -94,7 +106,7 @@ export function MobileHeader({ lang, dict }: MobileHeaderProps) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? dict.sidebar.close : dict.sidebar.open}
-              className="grid h-10 w-10 place-items-center rounded-full border border-pine/30 text-pine transition-colors hover:border-pine hover:bg-pine/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+              className="grid h-9 w-9 place-items-center rounded-full border border-pine/30 text-pine transition-colors hover:border-pine hover:bg-pine/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
             >
               <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
                 {open ? (
@@ -119,35 +131,62 @@ export function MobileHeader({ lang, dict }: MobileHeaderProps) {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-[14px] tracking-[0.08em] text-pine/90 transition-colors hover:bg-gold/15 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                    className="flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-sm tracking-[0.08em] text-pine/90 transition-colors hover:bg-gold/15 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
                   >
-                    <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full border border-pine/50" />
+                    <span aria-hidden="true" className="h-2 w-2 rounded-full border border-pine/50" />
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-5 flex flex-col gap-3.5 border-t border-gold/20 pt-5">
-              <a
-                href={site.phoneHref}
-                className="text-[13.5px] font-bold tracking-[0.08em] text-pine hover:text-pine-deep"
-              >
-                {site.phoneDisplay}
-              </a>
-              <Link
-                href={`/${lang}/warunki-konsultacji`}
-                onClick={() => setOpen(false)}
-                className="text-[11.5px] font-bold uppercase tracking-[0.18em] text-pine underline decoration-gold decoration-2 underline-offset-[6px] hover:text-pine-deep"
-              >
-                {dict.hero.conditions}
-              </Link>
-              <Link
-                href={`/${lang}/rezerwacja`}
-                onClick={() => setOpen(false)}
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-pine px-6 py-3 text-[12px] font-bold uppercase tracking-[0.16em] text-cream transition-transform active:scale-[0.98] hover:bg-pine-deep"
-              >
-                {dict.hero.cta}
-              </Link>
+            <div className="mt-4 border-t border-gold/20 pt-4">
+              <div className="grid grid-cols-2 gap-3">
+                <Link
+                  href={`/${lang}/rezerwacja`}
+                  onClick={() => setOpen(false)}
+                  className="flex flex-col items-center gap-2 rounded-2xl border border-gold/30 bg-cream-soft/85 px-3 py-3 text-center transition-colors hover:border-pine/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-pine text-cream shadow-xs">
+                    <Image
+                      src="/redesign/icons/icon-calendar.svg"
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-4.5 w-4.5"
+                    />
+                  </span>
+                  <span className="text-xs font-bold uppercase leading-snug tracking-[0.08em] text-pine">
+                    {dict.hero.cta}
+                  </span>
+                </Link>
+                <Link
+                  href={`/${lang}/warunki-konsultacji`}
+                  onClick={() => setOpen(false)}
+                  className="flex flex-col items-center gap-2 rounded-2xl border border-gold/30 bg-cream-soft/85 px-3 py-3 text-center transition-colors hover:border-pine/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-full border border-pine/45 bg-cream text-pine">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="8" y1="13" x2="16" y2="13" />
+                      <line x1="8" y1="17" x2="13" y2="17" />
+                    </svg>
+                  </span>
+                  <span className="text-xs font-bold uppercase leading-snug tracking-[0.08em] text-pine">
+                    {dict.hero.conditions}
+                  </span>
+                </Link>
+              </div>
             </div>
           </nav>
         )}

@@ -1,61 +1,88 @@
-﻿[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = "Синхронізація на флешку [Justyna Bukłaho]"
+﻿param(
+    [switch]$NoPause
+)
 
-$src = $PSScriptRoot
-if (-not $src) { $src = (Get-Location).Path }
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 Write-Host "======================================================================" -ForegroundColor Cyan
-Write-Host "   СИНХРОНІЗАЦІЯ: РОБОЧИЙ ПК -> ФЛЕШКА" -ForegroundColor Cyan
+Write-Host "   JUSTYNA BUKŁAHO: Синхронізація НА НАКОПИЧУВАЧ (SSD -> Flash)" -ForegroundColor Cyan
 Write-Host "======================================================================" -ForegroundColor Cyan
 Write-Host ""
 
-# Пошук цільової папки на флешці (перевіряємо F: і всі інші літери дисків)
+$scriptDir = $PSScriptRoot
+if (-not $scriptDir) { $scriptDir = (Get-Location).Path }
+$scriptDir = $scriptDir.TrimEnd('\')
+
+$relPath = "Antigravity_перенос сайтів\justyna_mob"
+
+# 1. Визначаємо локальну папку-джерело (SSD)
+$src = $scriptDir
+if ($src -like "*$relPath*") {
+    if (Test-Path -LiteralPath "C:\Antigravity_projects\justyna_mob") {
+        $src = "C:\Antigravity_projects\justyna_mob"
+    } elseif (Test-Path -LiteralPath "D:\Antigravity_projects\justyna_mob") {
+        $src = "D:\Antigravity_projects\justyna_mob"
+    }
+}
+
+if (-not (Test-Path -LiteralPath $src)) {
+    Write-Host "[ПОМИЛКА] Локальну папку-джерело не знайдено: $src" -ForegroundColor Red
+    exit 1
+}
+
+# 2. Шукаємо папку призначення на флешці (D:, F:, E:, G:, H:, I:, J:)
 $target = $null
-$candidateDrives = @('F', 'E', 'G', 'H', 'I', 'J', 'D')
-foreach ($drive in $candidateDrives) {
-    $testPath = "${drive}:\Antigravity_перенос сайтів\justyna_mob"
-    if (Test-Path -LiteralPath $testPath) {
+$candidateDrives = @('D', 'F', 'E', 'G', 'H', 'I', 'J')
+foreach ($drv in $candidateDrives) {
+    $testPath = "${drv}:\$relPath"
+    if ((Test-Path -LiteralPath $testPath) -and ($testPath -ne $src)) {
         $target = $testPath
         break
     }
 }
 
 if (-not $target) {
-    Write-Host "[ПОМИЛКА] Флешку з папкою 'Antigravity_перенос сайтів\justyna_mob' не знайдено!" -ForegroundColor Red
-    Write-Host "Переконайтеся, що флешка підключена до комп'ютера." -ForegroundColor Yellow
-    Write-Host ""
-    Read-Host "Натисніть Enter для закриття..."
+    Write-Host "[ПОМИЛКА] Накопичувач з папкою '$relPath' не знайдено!" -ForegroundColor Red
     exit 1
 }
 
-Write-Host "[1/2] Джерело (ПК):     $src" -ForegroundColor White
-Write-Host "[2/2] Призначення:      $target" -ForegroundColor White
+Write-Host "[✓] Джерело (Локальний SSD) : $src" -ForegroundColor White
+Write-Host "[✓] Ціль (Накопичувач Flash): $target" -ForegroundColor White
 Write-Host ""
-Write-Host "Синхронізація файлів через robocopy..." -ForegroundColor Yellow
-Write-Host "Ігноруються: node_modules, .next, .turbo, логи та кеш" -ForegroundColor DarkGray
+Write-Host "Виконується безпечне копіювання robocopy (/E /XO /FFT /R:2 /W:2 /MT:8)..." -ForegroundColor Yellow
+Write-Host "(Виключено: node_modules, .next, .turbo, out, dist, .git\objects\pack)" -ForegroundColor DarkGray
 Write-Host "----------------------------------------------------------------------" -ForegroundColor DarkGray
 
 $robocopyArgs = @(
     $src,
     $target,
-    "/MIR",
-    "/XD", "node_modules", ".next", ".turbo",
-    "/XF", "*.log", "*.tmp", ".dev-server*", "dev-server*",
-    "/R:1",
-    "/W:1",
-    "/NP"
+    "/E",
+    "/XO",
+    "/FFT",
+    "/R:2",
+    "/W:2",
+    "/MT:8",
+    "/XD", "node_modules", ".next", ".turbo", "out", "dist", ".git\objects\pack",
+    "/XF", "*.log", "*.tmp", ".dev-server*", "dev-server*"
 )
 
 & robocopy @robocopyArgs
+$roboExit = $LASTEXITCODE
 
-if ($LASTEXITCODE -lt 8) {
+if ($roboExit -le 7) {
     Write-Host "----------------------------------------------------------------------" -ForegroundColor DarkGray
-    Write-Host "[УСПІХ] Проєкт успішно та безпечно синхронізовано на флешку!" -ForegroundColor Green
-    Write-Host "Флешку можна безпечно виймати та переходити на ноутбук." -ForegroundColor Green
+    Write-Host "[УСПІХ] Проєкт успішно синхронізовано на накопичувач: $target (Код: $roboExit)" -ForegroundColor Green
+    Write-Host "Флешку можна безпечно витягати та переходити на інший ПК/ноутбук." -ForegroundColor Green
+    $exitCode = 0
 } else {
     Write-Host "----------------------------------------------------------------------" -ForegroundColor DarkGray
-    Write-Host "[ПОМИЛКА] Під час копіювання виникла помилка robocopy (код $LASTEXITCODE)!" -ForegroundColor Red
+    Write-Host "[ПОМИЛКА] Під час копіювання виникла помилка robocopy (Код: $roboExit)!" -ForegroundColor Red
+    $exitCode = $roboExit
 }
 
-Write-Host ""
-Read-Host "Натисніть Enter для закриття вікна..."
+if (-not $NoPause -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
+    Write-Host ""
+    Read-Host "Натисніть Enter для закриття вікна"
+}
+
+exit $exitCode

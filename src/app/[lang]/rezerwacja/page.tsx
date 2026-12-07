@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BookingFlow } from "@/components/booking/BookingFlow";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
+import { getScheduleData } from "@/lib/booking";
 
 export async function generateMetadata({
   params,
@@ -27,16 +28,17 @@ export default async function RezerwacjaPage({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
+  const schedule = getScheduleData();
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-14 md:py-18 lg:px-12">
       <div className="text-center">
-        <h1 className="font-serif text-[26px] uppercase tracking-[0.28em] text-pine md:text-[30px]">
+        <h1 className="font-serif text-2xl uppercase tracking-[0.26em] text-pine md:text-3xl">
           {dict.booking.title}
         </h1>
       </div>
       <div className="mt-10">
-        <BookingFlow dict={dict} />
+        <BookingFlow lang={lang} dict={dict} schedule={schedule} />
       </div>
     </div>
   );

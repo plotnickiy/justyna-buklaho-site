@@ -1,23 +1,48 @@
+import fs from "node:fs";
+import path from "node:path";
+
 /**
- * Booking architecture.
+ * Booking & schedule architecture.
  *
- * Today the site runs in "informational" mode: the CTA leads to a page that
- * explains the future flow and invites clients to book by phone or e-mail.
- * When a real calendar/booking backend is ready, implement the
- * BookingProvider interface below (e.g. Cal.com, a custom API, Sanity
- * scheduling) and swap the provider instance — the CTA, the page and the
- * multi-step UI skeleton stay untouched.
+ * Currently backed by local JSON (`content/schedule/availability.json`),
+ * ready to be swapped seamlessly to Sanity Studio / Cal.com in Stage 3.
  */
 
+export type MeetingFormat = "stationary" | "online" | "both";
+
+export interface LocalizedText {
+  pl: string;
+  en: string;
+}
+
+export interface MeetingType {
+  id: string;
+  durationMin: number;
+  format: MeetingFormat;
+  icon: string;
+  title: LocalizedText;
+  description: LocalizedText;
+}
+
 export interface AvailableSlot {
+  id: string;
   /** ISO date, yyyy-mm-dd */
   date: string;
   /** time, HH:mm */
   time: string;
+  format: MeetingFormat;
+  meetingTypeIds: string[];
+}
+
+export interface ScheduleData {
+  meetingTypes: MeetingType[];
+  slots: AvailableSlot[];
 }
 
 export interface BookingRequest {
   slot: AvailableSlot;
+  meetingTypeId: string;
+  chosenFormat: "stationary" | "online";
   name: string;
   email: string;
   phone: string;
@@ -25,22 +50,23 @@ export interface BookingRequest {
 }
 
 export interface BookingProvider {
-  /** Whether interactive online booking is currently enabled. */
   isEnabled(): Promise<boolean>;
-  /** Available dates/times to offer in step 1–2 of the flow. */
   getAvailableSlots(): Promise<AvailableSlot[]>;
-  /** Submit the client's request in the final step. */
   submitRequest(request: BookingRequest): Promise<{ ok: boolean }>;
 }
 
-export const infoBookingProvider: BookingProvider = {
-  async isEnabled() {
-    return false;
-  },
-  async getAvailableSlots() {
-    return [];
-  },
-  async submitRequest() {
-    return { ok: false };
-  },
-};
+const scheduleFile = path.join(process.cwd(), "content", "schedule", "availability.json");
+
+export function getScheduleData(): ScheduleData {
+  if (!fs.existsSync(scheduleFile)) {
+    return { meetingTypes: [], slots: [] };
+  }
+  const raw = fs.readFileSync(scheduleFile, "utf8");
+  const parsed = JSON.parse(raw) as ScheduleData;
+  return {
+    meetingTypes: parsed.meetingTypes ?? [],
+    slots: [...(parsed.slots ?? [])].sort((a, b) =>
+      `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`),
+    ),
+  };
+}

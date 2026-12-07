@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CTAButton } from "@/components/ui/CTAButton";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { getPost, getPostSlugs } from "@/lib/blog";
@@ -47,24 +49,27 @@ export default async function BlogPostPage({
   const dict = getDictionary(lang);
 
   return (
-    <article className="mx-auto max-w-[680px] px-6 py-14 md:py-18">
+    <article className="mx-auto max-w-2xl px-6 py-14 md:py-18">
       <Link
         href={`/${lang}/blog`}
-        className="inline-flex items-center gap-2 rounded px-1.5 py-1 text-[11.5px] font-bold uppercase tracking-[0.18em] text-pine/85 transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+        className="inline-flex items-center gap-2 rounded px-1.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-pine/85 transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
       >
         ← {dict.blog.backToBlog}
       </Link>
 
-      <div className="mt-8 flex items-center gap-2">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
-        <time
-          dateTime={post.date}
-          className="block text-[11.5px] font-semibold uppercase tracking-[0.2em] text-pine/90"
-        >
-          {formatDate(lang, post.date)}
-        </time>
+      <div className="mt-8 flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-pine/90">
+        <span className="rounded-full bg-gold/20 px-3 py-1 text-pine-deep">
+          {post.category}
+        </span>
+        <span aria-hidden="true">·</span>
+        <time dateTime={post.date}>{formatDate(lang, post.date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>
+          {post.readingTimeMin} {dict.blog.readingTime}
+        </span>
       </div>
-      <h1 className="mt-3 font-serif text-[30px] font-medium leading-[1.25] text-pine md:text-[36px]">
+
+      <h1 className="mt-3 font-serif text-3xl font-medium leading-tight text-pine md:text-4xl">
         {post.title}
       </h1>
 
@@ -72,6 +77,17 @@ export default async function BlogPostPage({
         className="article-body mt-8"
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
+
+      <div className="mt-12 flex flex-col items-center gap-6 border-t border-gold/25 pt-10 text-center">
+        <Image
+          src="/images/botanical-kit/divider-heart.webp"
+          alt=""
+          width={1129}
+          height={118}
+          className="h-7 w-auto max-w-md object-contain opacity-90"
+        />
+        <CTAButton href={`/${lang}/rezerwacja`} label={dict.hero.cta} />
+      </div>
     </article>
   );
 }

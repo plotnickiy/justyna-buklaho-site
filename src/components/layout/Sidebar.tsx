@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/pl";
 import { site } from "@/lib/site";
@@ -13,53 +13,127 @@ interface SidebarProps {
   dict: Dictionary;
 }
 
+const SECTION_IDS = [
+  "w-czym-pomagam",
+  "jak-wyglada-wsparcie",
+  "o-mnie",
+  "oferta",
+  "wydarzenia",
+  "publikacje",
+  "kontakt",
+] as const;
+
 /**
- * Fixed desktop sidebar: watercolor mustard column with the umbel logotype,
- * name, language switch, stem-line navigation, the "Warunki konsultacji" CTA
- * and the botanical bottom decor. It stays put while the main content scrolls.
+ * Fixed desktop sidebar (h-screen overflow-hidden, no internal scroll):
+ * watercolor mustard column with the umbel logotype, brand name, language switch,
+ * 7-item stem-line navigation tree, "Warunki konsultacji" CTA, and bottom tagline.
  */
 export function Sidebar({ lang, dict }: SidebarProps) {
   const pathname = usePathname() ?? "";
-  const [active, setActive] = useState<string | null>(null);
+  const isHomePage = pathname === `/${lang}` || pathname === `/${lang}/`;
+  const onBlogPage = pathname.startsWith(`/${lang}/blog`);
+  const onEventsPage = pathname.startsWith(`/${lang}/wydarzenia`);
+
+  const [active, setActive] = useState<string | null>(() => {
+    if (onBlogPage) return "publikacje";
+    if (onEventsPage) return "wydarzenia";
+    if (isHomePage) return "w-czym-pomagam";
+    return null;
+  });
+
+  // Lock active item briefly during programmatic smooth scroll to avoid intermediate flicker
+  const programmaticScrollUntilRef = useRef<number>(0);
 
   const items: { id: string; label: string; href: string }[] = [
     { id: "w-czym-pomagam", label: dict.nav.help, href: `/${lang}#w-czym-pomagam` },
     { id: "jak-wyglada-wsparcie", label: dict.nav.support, href: `/${lang}#jak-wyglada-wsparcie` },
     { id: "o-mnie", label: dict.nav.about, href: `/${lang}#o-mnie` },
     { id: "oferta", label: dict.nav.offer, href: `/${lang}#oferta` },
+    { id: "wydarzenia", label: dict.nav.events, href: `/${lang}#wydarzenia` },
+    { id: "publikacje", label: dict.nav.blog, href: `/${lang}#publikacje` },
     { id: "kontakt", label: dict.nav.contact, href: `/${lang}#kontakt` },
-    { id: "publikacje", label: dict.nav.blog, href: `/${lang}/blog` },
   ];
-
-  // Highlight the blog item while on blog pages.
-  const onBlogPage = pathname.startsWith(`/${lang}/blog`);
 
   useEffect(() => {
     if (onBlogPage) {
       setActive("publikacje");
       return;
     }
-    if (pathname !== `/${lang}`) {
+    if (onEventsPage) {
+      setActive("wydarzenia");
+      return;
+    }
+    if (!isHomePage) {
       setActive(null);
       return;
     }
-    const sections = items
-      .filter((i) => i.href.endsWith(`#${i.id}`))
-      .map((i) => document.getElementById(i.id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+
+    const computeActiveSection = () => {
+      if (Date.now() < programmaticScrollUntilRef.current) return;
+
+      const scrollY = window.scrollY;
+      // In the upper Hero zone, the first tree item is always active
+      if (scrollY < 160) {
+        setActive("w-czym-pomagam");
+        return;
+      }
+
+      // Near the bottom of the page, activate the last item (Kontakt)
+      const docHeight = document.documentElement.scrollHeight;
+      if (window.innerHeight + scrollY >= docHeight - 60) {
+        setActive("kontakt");
+        return;
+      }
+
+      // Trigger line ~32% from the top of the viewport
+      const triggerLine = window.innerHeight * 0.32;
+      let currentId: string = "w-czym-pomagam";
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerLine) {
+          currentId = id;
         }
-      },
-      { rootMargin: "-25% 0px -60% 0px" },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, pathname]);
+      }
+
+      setActive(currentId);
+    };
+
+    // If navigated with a hash, scroll smoothly and set active
+    const hash = window.location.hash.replace("#", "");
+    if (hash && (SECTION_IDS as readonly string[]).includes(hash)) {
+      setActive(hash);
+      programmaticScrollUntilRef.current = Date.now() + 700;
+      const targetEl = document.getElementById(hash);
+      if (targetEl) {
+        requestAnimationFrame(() => {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    } else {
+      computeActiveSection();
+    }
+
+    let ticking = false;
+    const onScrollOrResize = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          computeActiveSection();
+          ticking = false;
+        });
+      }
+    };
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, [isHomePage, onBlogPage, onEventsPage, lang, pathname]);
 
   const getLangHref = (target: Locale) => {
     if (pathname.startsWith(`/${lang}`)) {
@@ -68,36 +142,67 @@ export function Sidebar({ lang, dict }: SidebarProps) {
     return `/${target}`;
   };
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string, href: string) => {
+    if (!isHomePage) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    setActive(id);
+    programmaticScrollUntilRef.current = Date.now() + 800;
+    window.history.pushState(null, "", href);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <aside className="sidebar-watercolor fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col overflow-y-auto lg:flex xl:w-[300px]">
-      <div className="flex flex-col items-center px-8 pt-8 xl:pt-10">
+    <aside className="sidebar-watercolor fixed inset-y-0 left-0 z-40 hidden h-screen w-[280px] flex-col justify-between overflow-hidden px-7 py-4 select-none lg:flex xl:w-[300px] xl:px-8 xl:py-6">
+      {/* Decorative botanical illustration — absolute so it never pushes flex items */}
+      <Image
+        src="/images/botanical-kit/branch-sidebar.webp"
+        alt=""
+        width={240}
+        height={691}
+        className="pointer-events-none absolute bottom-12 -left-2 z-0 h-auto max-h-[38vh] w-auto object-contain opacity-80 mix-blend-multiply"
+      />
+
+      {/* Top Block: Logo, Brand Name, Role, Divider, Language Switch */}
+      <div className="relative z-10 flex flex-col items-center text-center">
         <Link
           href={`/${lang}`}
+          onClick={(e) => {
+            if (isHomePage) {
+              e.preventDefault();
+              setActive("w-czym-pomagam");
+              programmaticScrollUntilRef.current = Date.now() + 700;
+              window.history.pushState(null, "", `/${lang}`);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
           className="group flex flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
         >
           <Image
-            src="/redesign/icons/logo.svg"
+            src="/images/botanical-kit/logo-umbel.webp"
             alt=""
             width={88}
-            height={83}
-            priority
-            className="h-auto w-[84px] transition-transform duration-300 group-hover:scale-105 xl:w-[88px]"
+            height={110}
+            className="h-auto w-12 object-contain transition-transform duration-300 group-hover:scale-105 xl:w-16"
           />
-          <span className="mt-4 font-serif text-[24px] font-medium uppercase leading-[1.35] tracking-[0.28em] text-pine xl:mt-5">
+          <span className="mt-2 font-serif text-xl font-medium uppercase leading-tight tracking-[0.26em] text-pine xl:mt-2.5 xl:text-2xl">
             Justyna
             <br />
             Bukłaho
           </span>
-          <span className="mt-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-pine/90">
+          <span className="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-pine/90">
             {dict.brand.role}
           </span>
         </Link>
 
-        <nav aria-label={dict.sidebar.language} className="mt-4 flex items-center gap-2">
+        <div aria-hidden="true" className="mt-2 h-px w-36 bg-pine/20 xl:mt-2.5" />
+
+        <nav aria-label={dict.sidebar.language} className="mt-2 flex items-center gap-1.5 xl:mt-2.5">
           <span
             aria-current={lang === "pl" ? "true" : undefined}
-            className={`text-[12px] font-bold uppercase tracking-[0.22em] ${
-              lang === "pl" ? "text-pine font-extrabold" : "text-pine/60 hover:text-pine"
+            className={`text-xs font-bold uppercase tracking-[0.22em] ${
+              lang === "pl" ? "font-extrabold text-pine" : "text-pine/60 hover:text-pine"
             }`}
           >
             <Link
@@ -107,13 +212,13 @@ export function Sidebar({ lang, dict }: SidebarProps) {
               PL
             </Link>
           </span>
-          <span aria-hidden="true" className="select-none text-pine/40">
+          <span aria-hidden="true" className="select-none text-xs text-pine/45">
             /
           </span>
           <span
             aria-current={lang === "en" ? "true" : undefined}
-            className={`text-[12px] font-bold uppercase tracking-[0.22em] ${
-              lang === "en" ? "text-pine font-extrabold" : "text-pine/60 hover:text-pine"
+            className={`text-xs font-bold uppercase tracking-[0.22em] ${
+              lang === "en" ? "font-extrabold text-pine" : "text-pine/60 hover:text-pine"
             }`}
           >
             <Link
@@ -126,62 +231,91 @@ export function Sidebar({ lang, dict }: SidebarProps) {
         </nav>
       </div>
 
-      <nav aria-label={dict.sidebar.menu} className="mt-7 px-8 xl:mt-9 xl:px-9">
-        <ul className="relative">
-          <span
-            aria-hidden="true"
-            className="absolute bottom-4 left-[8px] top-4 w-px bg-pine/20"
-          />
-          {items.map((item) => {
-            const isActive = active === item.id;
-            return (
-              <li key={item.id}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive ? "true" : undefined}
-                  className="group relative flex items-center gap-4 py-2.5 xl:py-[13px] rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-                >
-                  <span
-                    className={`relative z-10 grid h-[17px] w-[17px] shrink-0 place-items-center rounded-full border bg-[#ecd58e] transition-colors ${
-                      isActive ? "border-pine shadow-sm" : "border-pine/40 group-hover:border-pine/70"
-                    }`}
+      {/* Middle Block: Stem-Line Navigation Tree + Consultation Terms Button */}
+      <div className="relative z-10 flex flex-col justify-center">
+        <nav aria-label={dict.sidebar.menu} className="px-1">
+          <ul className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute bottom-3.5 left-2 top-3.5 w-px bg-pine/30"
+            />
+            {items.map((item) => {
+              const isActive = active === item.id;
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.id, item.href)}
+                    aria-current={isActive ? "true" : undefined}
+                    className="group relative flex items-center gap-3.5 rounded-lg py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine xl:py-1.5"
                   >
                     <span
-                      className={`h-[7px] w-[7px] rounded-full transition-all ${
-                        isActive ? "bg-pine scale-100" : "bg-transparent scale-0 group-hover:bg-pine/40 group-hover:scale-100"
+                      className={`relative z-10 grid h-4 w-4 shrink-0 place-items-center rounded-full border transition-all duration-200 ${
+                        isActive
+                          ? "border-pine bg-pine shadow-xs"
+                          : "border-pine/55 bg-[#ecd58e] group-hover:border-pine"
                       }`}
-                    />
-                  </span>
-                  <span
-                    className={`text-[13px] tracking-[0.12em] transition-colors ${
-                      isActive ? "font-bold text-pine" : "text-pine/85 group-hover:text-pine"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+                    >
+                      <span
+                        className={`rounded-full transition-all duration-200 ${
+                          isActive
+                            ? "h-1.5 w-1.5 bg-cream scale-100"
+                            : "h-1.5 w-1.5 bg-transparent scale-0 group-hover:bg-pine/45 group-hover:scale-100"
+                        }`}
+                      />
+                    </span>
+                    <span
+                      className={`text-xs tracking-[0.06em] transition-colors xl:text-sm ${
+                        isActive
+                          ? "font-bold text-pine"
+                          : "font-normal text-pine/85 group-hover:text-pine"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-      {/* Prominent standalone CTA */}
-      <div className="mt-5 px-8 xl:mt-6 xl:px-9">
-        <Link
-          href={`/${lang}/warunki-konsultacji`}
-          className="flex items-center justify-center gap-2 rounded-full border border-pine/50 px-4 py-2.5 xl:py-3 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-pine transition-all hover:bg-pine hover:text-cream hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-        >
-          {dict.hero.conditions}
-        </Link>
+        <div className="mt-2.5 flex flex-col gap-2 xl:mt-3.5">
+          <Link
+            href={`/${lang}/rezerwacja`}
+            className="flex items-center justify-center gap-2 rounded-full bg-pine px-4 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-cream shadow-xs transition-all hover:bg-pine-deep active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          >
+            <Image
+              src="/redesign/icons/icon-calendar.svg"
+              alt=""
+              width={14}
+              height={14}
+              className="h-3.5 w-3.5 shrink-0"
+            />
+            <span>{dict.hero.cta}</span>
+          </Link>
+          <Link
+            href={`/${lang}/warunki-konsultacji`}
+            className="flex items-center justify-center rounded-full border border-pine/50 bg-[#ecd58e]/45 px-4 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-pine backdrop-blur-[1px] transition-all hover:bg-pine hover:text-cream hover:shadow-xs active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          >
+            {dict.hero.conditions}
+          </Link>
+        </div>
       </div>
 
-      <div className="mt-auto flex flex-col items-center px-8 pb-3 pt-5 xl:pt-7 text-center">
-        <Image src="/redesign/icons/icon-heart.svg" alt="" width={18} height={17} />
-        <p className="mt-2 max-w-[190px] text-[12px] leading-relaxed tracking-[0.06em] text-pine/90">
+      {/* Bottom Block: Heart Icon, Tagline, Phone */}
+      <div className="relative z-10 flex flex-col items-center text-center">
+        <Image
+          src="/images/botanical-kit/accent-heart-leaf.webp"
+          alt=""
+          width={22}
+          height={22}
+          className="h-5 w-5 object-contain"
+        />
+        <p className="mt-1.5 max-w-[190px] text-xs leading-snug tracking-[0.04em] text-pine/90">
           {dict.sidebar.tagline}
         </p>
-        <p className="mt-3 text-[11.5px] font-semibold tracking-[0.08em] text-pine">
+        <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-pine">
           <a
             href={site.phoneHref}
             className="rounded px-1.5 py-0.5 transition-colors hover:text-pine-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
@@ -189,13 +323,6 @@ export function Sidebar({ lang, dict }: SidebarProps) {
             {site.phoneDisplay}
           </a>
         </p>
-        <Image
-          src="/redesign/decor/decor-sidebar-plant.svg"
-          alt=""
-          width={220}
-          height={640}
-          className="mt-1 h-auto max-h-[110px] w-auto max-w-[160px] object-contain opacity-90 xl:max-h-[140px]"
-        />
       </div>
     </aside>
   );

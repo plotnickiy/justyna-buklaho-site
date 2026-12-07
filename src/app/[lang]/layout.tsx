@@ -34,11 +34,19 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const dict = getDictionary(lang);
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000");
+
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(siteUrl),
     title: dict.meta.title,
     description: dict.meta.description,
-    icons: { icon: "/redesign/icons/logo.svg" },
+    icons: { icon: "/images/botanical-kit/logo-umbel.webp" },
     alternates: {
       canonical: `/${lang}`,
       languages: { pl: "/pl", en: "/en" },
@@ -69,7 +77,7 @@ export default async function LangLayout({
       <body className="antialiased">
         <Sidebar lang={lang} dict={dict} />
         <MobileHeader lang={lang} dict={dict} />
-        <div className="flex min-h-screen flex-col lg:pl-[280px] xl:pl-[300px]">
+        <div className="flex min-h-screen flex-col overflow-x-clip lg:pl-[280px] xl:pl-[300px]">
           <main className="flex-1">{children}</main>
           <Footer dict={dict} />
         </div>
